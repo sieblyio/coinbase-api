@@ -218,6 +218,7 @@ supports `AbortSignal.timeout()`. Responses and HTTP/API errors use the existing
 SDK parsing; errors thrown by your fetch function are returned unchanged.
 Binary and multipart request bodies are rejected locally; use the default axios
 transport for those endpoints.
+Runtime transport headers (e.g. User-Agent, Accept-Encoding) can differ between axios and fetch.
 
 #### CBAdvancedTradeClient
 

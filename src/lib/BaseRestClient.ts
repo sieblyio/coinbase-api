@@ -353,6 +353,9 @@ export abstract class BaseRestClient {
     options: AxiosRequestConfig,
   ): Promise<AxiosResponse> {
     const headers = new AxiosHeaders(options.headers as AxiosHeaders);
+    if (!headers.has('Accept')) {
+      headers.set('Accept', 'application/json, text/plain, */*');
+    }
     const body = options.data;
     if (
       body != null &&
@@ -531,12 +534,22 @@ export abstract class BaseRestClient {
 
     // Something happened in setting up the request that triggered an error
     if (!error.response) {
-      if (!error.request) {
+      if (!error.request && error.message) {
         throw error.message;
       }
 
+      // Exchange results and other non-axios values must pass through unchanged.
+      if (!axios.isAxiosError(error)) {
+        throw error;
+      }
+
       // request made but no response received
-      throw error;
+      throw Object.assign(new Error(error.message), {
+        code: error.code,
+        name: error.name,
+        stack: error.stack,
+        requestOptions: this.getDiagnosticRequestOptions(),
+      });
     }
 
     // The request was made and the server responded with a status code
@@ -558,6 +571,18 @@ export abstract class BaseRestClient {
         cdpApiKey: 'omittedFromError',
       },
       requestParams: context,
+    };
+  }
+
+  private getDiagnosticRequestOptions() {
+    // Exclude credentials, signers, URLs, headers, and unknown options.
+    return {
+      useSandbox: this.options.useSandbox,
+      keepAlive: this.options.keepAlive,
+      keepAliveMsecs: this.options.keepAliveMsecs,
+      jwtExpiresSeconds: this.options.jwtExpiresSeconds,
+      strictParamValidation: this.options.strictParamValidation,
+      parseExceptions: this.options.parseExceptions,
     };
   }
 
