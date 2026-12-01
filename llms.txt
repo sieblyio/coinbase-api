@@ -23515,6 +23515,8 @@ parseException(
 ⋮----
 // Something happened in setting up the request that triggered an error
 ⋮----
+// Exchange results and other non-axios values must pass through unchanged.
+⋮----
 // request made but no response received
 ⋮----
 // The request was made and the server responded with a status code
@@ -23523,6 +23525,10 @@ parseException(
 // console.error('err: ', response?.data);
 ⋮----
 // Prevent credentials from leaking into error messages
+⋮----
+private getDiagnosticRequestOptions()
+⋮----
+// Exclude credentials, signers, URLs, headers, and unknown options.
 ⋮----
 /**
    * @private sign request and set recv window
@@ -23849,6 +23855,7 @@ supports `AbortSignal.timeout()`. Responses and HTTP/API errors use the existing
 SDK parsing; errors thrown by your fetch function are returned unchanged.
 Binary and multipart request bodies are rejected locally; use the default axios
 transport for those endpoints.
+Runtime transport headers (e.g. User-Agent, Accept-Encoding) can differ between axios and fetch.
 
 #### CBAdvancedTradeClient
 
