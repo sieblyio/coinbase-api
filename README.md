@@ -61,6 +61,7 @@ Take a look at our dedicated [Coinbase API quickstart guides for major framework
 - [Structure](#structure)
 - [Usage](#usage)
   - [REST API Clients](#rest-api)
+    - [Edge runtimes / native fetch (optional)](#edge-runtimes--native-fetch-optional)
     - [CBAdvancedTradeClient](#cbadvancedtradeclient)
     - [CBAdvancedTradeGlobalClient](#cbadvancedtradeglobalclient)
     - [CBAppClient](#cbappclient)
@@ -187,6 +188,36 @@ To use any of Coinbase's REST APIs in JavaScript/TypeScript/Node.js, import (or 
 - [CBInternationalClient](./src/CBInternationalClient.ts)
 - [CBPrimeClient](./src/CBPrimeClient.ts)
 - [CBCommerceClient](./src/CBCommerceClient.ts)
+
+### Edge runtimes / native fetch (optional)
+
+All REST clients accept an optional `customFetch` function. Leave it unset to
+continue using axios, or pass your runtime's native fetch:
+
+```ts
+import { CBAppClient } from 'coinbase-api';
+
+const client = new CBAppClient({ customFetch: fetch });
+const price = await client.getSpotPrice({ currencyPair: 'BTC-USD' });
+
+// Cloudflare Workers with a service binding / egress fetcher:
+const workerClient = new CBAppClient({
+  customFetch: (url, init) => env.MY_FETCHER.fetch(url, init),
+});
+```
+
+Credentials and signing use the same REST options as usual. Wrappers can add
+their own `signal` or `cache: 'no-store'`. The package exports structural types
+`CustomFetch`, `CustomFetchRequestInit`, and `CustomFetchResponse`; no DOM library
+is required.
+
+Axios-only transport settings in the second constructor argument, including
+adapters, agents, interceptors, and request/response transforms, are not applied
+in this mode. The configured `timeout` becomes an AbortSignal when the runtime
+supports `AbortSignal.timeout()`. Responses and HTTP/API errors use the existing
+SDK parsing; errors thrown by your fetch function are returned unchanged.
+Binary and multipart request bodies are rejected locally; use the default axios
+transport for those endpoints.
 
 #### CBAdvancedTradeClient
 

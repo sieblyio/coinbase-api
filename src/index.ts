@@ -5,6 +5,11 @@ export * from './CBCommerceClient.js';
 export * from './CBExchangeClient.js';
 export * from './CBInternationalClient.js';
 export * from './CBPrimeClient.js';
+export type {
+  CustomFetch,
+  CustomFetchRequestInit,
+  CustomFetchResponse,
+} from './lib/requestUtils.js';
 export * from './lib/websocket/logger.js';
 export * from './lib/websocket/websocket-util.js';
 export * from './types/request/advanced-trade-client.js';
