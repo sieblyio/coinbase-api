@@ -225,32 +225,32 @@ This table includes all endpoints from the official Exchange API docs and corres
 
 | Function | AUTH | HTTP Method | Endpoint |
 | -------- | :------: | :------: | -------- |
-| [getAccounts()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBAppClient.ts#L67) | :closed_lock_with_key:  | GET | `/v2/accounts` |
-| [getAccount()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBAppClient.ts#L86) | :closed_lock_with_key:  | GET | `/v2/accounts/{account_id}` |
-| [createAddress()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBAppClient.ts#L103) | :closed_lock_with_key:  | POST | `/v2/accounts/{account_id}/addresses` |
-| [getAddresses()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBAppClient.ts#L119) | :closed_lock_with_key:  | GET | `/v2/accounts/{account_id}/addresses` |
-| [getAddress()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBAppClient.ts#L145) | :closed_lock_with_key:  | GET | `/v2/accounts/{account_id}/addresses/{addressId}` |
-| [getAddressTransactions()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBAppClient.ts#L162) | :closed_lock_with_key:  | GET | `/v2/accounts/{account_id}/addresses/{addressId}/transactions` |
-| [sendMoney()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBAppClient.ts#L198) | :closed_lock_with_key:  | POST | `/v2/accounts/{account_id}/transactions` |
-| [transferMoney()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBAppClient.ts#L213) | :closed_lock_with_key:  | POST | `/v2/accounts/{account_id}/transactions` |
-| [getTransactions()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBAppClient.ts#L230) | :closed_lock_with_key:  | GET | `/v2/accounts/{account_id}/transactions` |
-| [getTransaction()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBAppClient.ts#L256) | :closed_lock_with_key:  | GET | `/v2/accounts/{account_id}/transactions/{transactionId}` |
-| [depositFunds()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBAppClient.ts#L278) | :closed_lock_with_key:  | POST | `/v2/accounts/{account_id}/deposits` |
-| [commitDeposit()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBAppClient.ts#L290) | :closed_lock_with_key:  | POST | `/v2/accounts/{account_id}/deposits/{deposit_id}/commit` |
-| [getDeposits()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBAppClient.ts#L307) | :closed_lock_with_key:  | GET | `/v2/accounts/{account_id}/deposits` |
-| [getDeposit()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBAppClient.ts#L327) | :closed_lock_with_key:  | GET | `/v2/accounts/{account_id}/deposits/{deposit_id}` |
-| [withdrawFunds()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBAppClient.ts#L346) | :closed_lock_with_key:  | POST | `/v2/accounts/{account_id}/withdrawals` |
-| [commitWithdrawal()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBAppClient.ts#L358) | :closed_lock_with_key:  | POST | `/v2/accounts/{account_id}/withdrawals/{withdrawal_id}/commit` |
-| [getWithdrawals()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBAppClient.ts#L375) | :closed_lock_with_key:  | GET | `/v2/accounts/{account_id}/withdrawals` |
-| [getWithdrawal()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBAppClient.ts#L401) | :closed_lock_with_key:  | GET | `/v2/accounts/{account_id}/withdrawals/{withdrawal_id}` |
-| [getCoinbaseOneSubscription()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBAppClient.ts#L424) | :closed_lock_with_key:  | GET | `/v2/subscriptions/coinbase-one` |
-| [getFiatCurrencies()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBAppClient.ts#L442) |  | GET | `/v2/currencies` |
-| [getCryptocurrencies()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBAppClient.ts#L453) |  | GET | `/v2/currencies/crypto` |
-| [getExchangeRates()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBAppClient.ts#L469) |  | GET | `/v2/exchange-rates` |
-| [getBuyPrice()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBAppClient.ts#L490) |  | GET | `/v2/prices/{currencyPair}/buy` |
-| [getSellPrice()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBAppClient.ts#L505) |  | GET | `/v2/prices/{currencyPair}/sell` |
-| [getSpotPrice()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBAppClient.ts#L520) |  | GET | `/v2/prices/{currencyPair}/spot` |
-| [getCurrentTime()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBAppClient.ts#L542) |  | GET | `/v2/time` |
+| [getAccounts()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBAppClient.ts#L68) | :closed_lock_with_key:  | GET | `/v2/accounts` |
+| [getAccount()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBAppClient.ts#L87) | :closed_lock_with_key:  | GET | `/v2/accounts/{account_id}` |
+| [createAddress()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBAppClient.ts#L104) | :closed_lock_with_key:  | POST | `/v2/accounts/{account_id}/addresses` |
+| [getAddresses()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBAppClient.ts#L120) | :closed_lock_with_key:  | GET | `/v2/accounts/{account_id}/addresses` |
+| [getAddress()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBAppClient.ts#L146) | :closed_lock_with_key:  | GET | `/v2/accounts/{account_id}/addresses/{addressId}` |
+| [getAddressTransactions()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBAppClient.ts#L163) | :closed_lock_with_key:  | GET | `/v2/accounts/{account_id}/addresses/{addressId}/transactions` |
+| [sendMoney()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBAppClient.ts#L199) | :closed_lock_with_key:  | POST | `/v2/accounts/{account_id}/transactions` |
+| [transferMoney()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBAppClient.ts#L214) | :closed_lock_with_key:  | POST | `/v2/accounts/{account_id}/transactions` |
+| [getTransactions()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBAppClient.ts#L231) | :closed_lock_with_key:  | GET | `/v2/accounts/{account_id}/transactions` |
+| [getTransaction()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBAppClient.ts#L257) | :closed_lock_with_key:  | GET | `/v2/accounts/{account_id}/transactions/{transactionId}` |
+| [depositFunds()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBAppClient.ts#L279) | :closed_lock_with_key:  | POST | `/v2/accounts/{account_id}/deposits` |
+| [commitDeposit()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBAppClient.ts#L291) | :closed_lock_with_key:  | POST | `/v2/accounts/{account_id}/deposits/{deposit_id}/commit` |
+| [getDeposits()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBAppClient.ts#L308) | :closed_lock_with_key:  | GET | `/v2/accounts/{account_id}/deposits` |
+| [getDeposit()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBAppClient.ts#L328) | :closed_lock_with_key:  | GET | `/v2/accounts/{account_id}/deposits/{deposit_id}` |
+| [withdrawFunds()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBAppClient.ts#L347) | :closed_lock_with_key:  | POST | `/v2/accounts/{account_id}/withdrawals` |
+| [commitWithdrawal()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBAppClient.ts#L359) | :closed_lock_with_key:  | POST | `/v2/accounts/{account_id}/withdrawals/{withdrawal_id}/commit` |
+| [getWithdrawals()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBAppClient.ts#L376) | :closed_lock_with_key:  | GET | `/v2/accounts/{account_id}/withdrawals` |
+| [getWithdrawal()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBAppClient.ts#L402) | :closed_lock_with_key:  | GET | `/v2/accounts/{account_id}/withdrawals/{withdrawal_id}` |
+| [getCoinbaseOneSubscription()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBAppClient.ts#L425) | :closed_lock_with_key:  | GET | `/v2/subscriptions/coinbase-one` |
+| [getFiatCurrencies()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBAppClient.ts#L443) |  | GET | `/v2/currencies` |
+| [getCryptocurrencies()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBAppClient.ts#L454) |  | GET | `/v2/currencies/crypto` |
+| [getExchangeRates()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBAppClient.ts#L470) |  | GET | `/v2/exchange-rates` |
+| [getBuyPrice()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBAppClient.ts#L491) |  | GET | `/v2/prices/{currencyPair}/buy` |
+| [getSellPrice()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBAppClient.ts#L501) |  | GET | `/v2/prices/{currencyPair}/sell` |
+| [getSpotPrice()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBAppClient.ts#L511) |  | GET | `/v2/prices/{currencyPair}/spot` |
+| [getCurrentTime()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBAppClient.ts#L531) |  | GET | `/v2/time` |
 
 # CBExchangeClient.ts
 
