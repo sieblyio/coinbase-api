@@ -29,12 +29,13 @@ import { signJWT } from './jwtNode.js';
 import { neverGuard } from './misc-util.js';
 import {
   APIIDPrefix,
-  CustomFetchRequestInit,
+  assertCustomFetchFnParamsSupported,
   getRestBaseUrl,
   logInvalidOrderId,
   REST_CLIENT_TYPE_ENUM,
   RestClientOptions,
   RestClientType,
+  sendCustomFetchFn,
   serializeParams,
 } from './requestUtils.js';
 import { signMessage } from './webCryptoAPI.js';
@@ -304,6 +305,10 @@ export abstract class BaseRestClient {
       endpoint.startsWith('/') ? '' : '/',
     );
 
+    if (typeof this.options.customFetchFn === 'function') {
+      assertCustomFetchFnParamsSupported(params);
+    }
+
     // Build a request and handle signature process
     const options = await this.buildRequest(
       method,
@@ -318,9 +323,16 @@ export abstract class BaseRestClient {
     }
 
     // Dispatch request
-    if (this.options.customFetch) {
+    if (typeof this.options.customFetchFn === 'function') {
+      const fetchFn = this.options.customFetchFn;
       // Fetch/network errors must reach the caller unchanged.
-      const response = await this.callCustomFetch(options);
+      const response = await sendCustomFetchFn(fetchFn, {
+        url: axios.getUri({ url: options.url, params: options.params }),
+        method: options.method,
+        headers: new AxiosHeaders(options.headers as AxiosHeaders).toJSON(true),
+        data: options.data,
+        timeout: options.timeout,
+      });
       try {
         if (response.status < 200 || response.status >= 300) {
           throw {
@@ -349,78 +361,8 @@ export abstract class BaseRestClient {
       );
   }
 
-  private async callCustomFetch(
-    options: AxiosRequestConfig,
-  ): Promise<AxiosResponse> {
-    const headers = new AxiosHeaders(options.headers as AxiosHeaders);
-    if (!headers.has('Accept')) {
-      headers.set('Accept', 'application/json, text/plain, */*');
-    }
-    const body = options.data;
-    if (
-      body != null &&
-      (ArrayBuffer.isView(body) ||
-        [
-          '[object ArrayBuffer]',
-          '[object SharedArrayBuffer]',
-          '[object Blob]',
-          '[object File]',
-          '[object FormData]',
-        ].includes(Object.prototype.toString.call(body)) ||
-        typeof body.pipe === 'function' ||
-        typeof body.getReader === 'function' ||
-        typeof body.getHeaders === 'function' ||
-        /multipart\/form-data/i.test(String(headers.getContentType())))
-    ) {
-      throw new Error(
-        'customFetch does not support binary/multipart request bodies; use the default axios transport for this endpoint',
-      );
-    }
-
-    const init: CustomFetchRequestInit = {
-      method: options.method || 'GET',
-      headers: Object.fromEntries(
-        Object.entries(headers.toJSON(true)).map(([key, value]) => [
-          key,
-          String(value),
-        ]),
-      ),
-    };
-    if (body != null) {
-      init.body = typeof body === 'string' ? body : JSON.stringify(body);
-    }
-    if (
-      options.timeout &&
-      typeof AbortSignal !== 'undefined' &&
-      typeof AbortSignal.timeout === 'function'
-    ) {
-      init.signal = AbortSignal.timeout(options.timeout);
-    }
-
-    const url = axios.getUri({ url: options.url, params: options.params });
-    const fetchFn = this.options.customFetch!;
-    const res = await fetchFn(url, init);
-    const text = await res.text();
-    let data: unknown = text;
-    try {
-      data = JSON.parse(text);
-    } catch {
-      // Non-JSON responses retain their original text, just as with axios.
-    }
-    const responseHeaders: Record<string, string> = {};
-    res.headers.forEach((value, key) => {
-      responseHeaders[key.toLowerCase()] = value;
-    });
-    return {
-      data,
-      status: res.status,
-      statusText: res.statusText,
-      headers: responseHeaders,
-    } as AxiosResponse;
-  }
-
   /** Validate the response and extract the payload for this product group. */
-  private parseResponse(response: AxiosResponse): any {
+  private parseResponse(response: Pick<AxiosResponse, 'status' | 'data'>): any {
     if (!(response.status >= 200 && response.status <= 204)) {
       throw { response };
     }

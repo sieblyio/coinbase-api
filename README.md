@@ -191,18 +191,18 @@ To use any of Coinbase's REST APIs in JavaScript/TypeScript/Node.js, import (or 
 
 ### Edge runtimes / native fetch (optional)
 
-All REST clients accept an optional `customFetch` function. Leave it unset to
+All REST clients accept an optional `customFetchFn` function. Leave it unset to
 continue using axios, or pass your runtime's native fetch:
 
 ```ts
 import { CBAppClient } from 'coinbase-api';
 
-const client = new CBAppClient({ customFetch: fetch });
+const client = new CBAppClient({ customFetchFn: fetch });
 const price = await client.getSpotPrice({ currencyPair: 'BTC-USD' });
 
 // Cloudflare Workers with a service binding / egress fetcher:
 const workerClient = new CBAppClient({
-  customFetch: (url, init) => env.MY_FETCHER.fetch(url, init),
+  customFetchFn: (url, init) => env.MY_FETCHER.fetch(url, init),
 });
 ```
 
