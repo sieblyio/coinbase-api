@@ -3577,309 +3577,6 @@ export interface INTXWithdrawToCounterpartyIdRequest {
  */
 
 ================
-File: src/types/response/coinbase-app-client.ts
-================
-export interface CBAppPagination {
-  ending_before?: string | null;
-  starting_after?: string | null;
-  limit?: number;
-  order?: string;
-  previous_uri: string | null;
-  next_uri: string | null;
-}
-⋮----
-/**
- *
- * Account Endpoints
- *
- */
-⋮----
-interface AccountCurrency {
-  address_regex: string;
-  asset_id: string;
-  code: string;
-  color: string;
-  exponent: number;
-  name: string;
-  slug: string;
-  sort_index: number;
-  type: string;
-}
-⋮----
-interface AccountBalance {
-  amount: string;
-  currency: string;
-}
-⋮----
-export interface CBAppAccount {
-  id: string;
-  name: string;
-  primary: boolean;
-  type: string;
-  currency: AccountCurrency;
-  balance: AccountBalance;
-  created_at: string;
-  updated_at: string;
-  resource: string;
-  resource_path: string;
-  ready: boolean;
-}
-⋮----
-/**
- *
- * Address Endpoints
- *
- */
-⋮----
-export interface CBAppAddress {
-  id: string;
-  address: string;
-  name?: string;
-  network: string;
-  created_at: string;
-  updated_at: string;
-  resource: string;
-  resource_path: string;
-}
-⋮----
-/**
- *
- * Transactions Endpoints
- *
- */
-⋮----
-interface TransactionAmount {
-  amount: string;
-  currency: string;
-}
-⋮----
-interface TransactionNetwork {
-  status: string;
-  name: string;
-  hash?: string;
-  transaction_fee?: TransactionAmount;
-  transaction_amount?: TransactionAmount;
-  network_name?: string;
-  status_description?: string | null;
-}
-⋮----
-interface TransactionFrom {
-  id: string;
-  resource: string;
-  resource_path?: string;
-}
-⋮----
-interface TransactionTo {
-  resource: string;
-  address?: string;
-  email?: string;
-  id?: string;
-  resource_path?: string;
-}
-⋮----
-interface TransactionDetails {
-  title: string;
-  subtitle: string;
-  header?: string;
-  health?: string;
-  subsidebar_label?: string | null;
-}
-⋮----
-interface AdvancedTradeFill {
-  fill_price: string;
-  product_id: string;
-  order_id: string;
-  commission: string;
-  order_side: 'BUY' | 'SELL';
-}
-⋮----
-export interface CBAppTransaction {
-  id: string;
-  type: string;
-  status: string;
-  amount: TransactionAmount;
-  native_amount: TransactionAmount;
-  description: string | null;
-  created_at: string;
-  updated_at: string;
-  resource: string;
-  resource_path: string;
-  network?: TransactionNetwork;
-  from?: TransactionFrom;
-  to?: TransactionTo;
-  details?: TransactionDetails;
-  instant_exchange?: boolean;
-  advanced_trade_fill?: AdvancedTradeFill;
-  cancelable?: boolean;
-  idem?: string;
-}
-⋮----
-/**
- *
- * Deposits/Withdrawal Endpoints
- *
- */
-⋮----
-interface DepositWithdrawalPaymentMethod {
-  id: string;
-  resource: string;
-  resource_path: string;
-}
-⋮----
-interface DepositWithdrawalTransaction {
-  id: string;
-  resource: string;
-  resource_path: string;
-}
-⋮----
-interface DepositWithdrawalAmountCurrency {
-  amount: string;
-  currency: string;
-}
-⋮----
-export interface CBAppDepositWithdrawal {
-  id: string;
-  status: string;
-  payment_method: DepositWithdrawalPaymentMethod;
-  transaction: DepositWithdrawalTransaction;
-  amount: DepositWithdrawalAmountCurrency;
-  subtotal: DepositWithdrawalAmountCurrency;
-  created_at: string;
-  updated_at: string;
-  resource: string;
-  resource_path: string;
-  committed: boolean;
-  fee: DepositWithdrawalAmountCurrency;
-  payout_at: string;
-}
-⋮----
-interface TransferAmount {
-  value: string;
-  currency: string;
-}
-⋮----
-interface TransferOwner {
-  id: string;
-  uuid: string;
-  user_uuid: string;
-  type: string;
-}
-⋮----
-interface TransferLedgerAccount {
-  account_id: string;
-  currency: string;
-  owner: TransferOwner;
-}
-⋮----
-interface TransferExternalPaymentMethod {
-  payment_method_id: string;
-}
-⋮----
-interface TransferSource {
-  type: string;
-  network: string;
-  payment_method_id: string;
-  external_payment_method: TransferExternalPaymentMethod;
-}
-⋮----
-interface TransferTarget {
-  type: string;
-  network: string;
-  payment_method_id: string;
-  ledger_account: TransferLedgerAccount;
-}
-⋮----
-interface TransferFee {
-  title: string;
-  description: string;
-  amount: TransferAmount;
-  type: string;
-}
-⋮----
-export interface CBAppTransferDepositWithdrawal {
-  user_entered_amount: TransferAmount;
-  amount: TransferAmount;
-  total: TransferAmount;
-  subtotal: TransferAmount;
-  idem: string;
-  committed: boolean;
-  id: string;
-  instant: boolean;
-  source: TransferSource;
-  target: TransferTarget;
-  payout_at: string;
-  status: string;
-  user_reference: string;
-  type: string;
-  created_at: string | null;
-  updated_at: string | null;
-  user_warnings: any[];
-  fees: any[];
-  total_fee: TransferFee;
-  cancellation_reason: string | null;
-  hold_days: number;
-  nextStep: any | null;
-  checkout_url: string;
-  requires_completion_step: boolean;
-}
-⋮----
-export interface CBAppTransfer {
-  transfer: CBAppTransferDepositWithdrawal;
-}
-/**
- *
- * Subscriptions Endpoints
- *
- */
-⋮----
-export interface CBAppCoinbaseOneSubscription {
-  status: string;
-  tier: string;
-  current_period_end: string;
-}
-⋮----
-/**
- *
- * DATA - Currencies Endpoints
- *
- */
-⋮----
-export interface CBAppFiatCurrency {
-  id: string;
-  name: string;
-  min_size: string;
-}
-⋮----
-export interface CBAppCryptocurrency {
-  code: string;
-  name: string;
-  color: string;
-  sort_index: number;
-  exponent: number;
-  type: string;
-  address_regex: string;
-  asset_id: string;
-}
-⋮----
-/**
- *
- * DATA- Exchange rates Endpoints
- *
- */
-⋮----
-/**
- *
- * DATA - Prices Endpoints
- *
- */
-⋮----
-/**
- *
- * DATA - Time Endpoints
- *
- */
-
-================
 File: src/types/response/coinbase-exchange.ts
 ================
 /**
@@ -4682,418 +4379,6 @@ getPaymentMethod(params: { payment_method_id: string }): Promise<{
    * Get information about your CDP API key permissions.
    */
 getApiKeyPermissions(): Promise<AdvTradeApiKeyPermissions>
-
-================
-File: src/CBAppClient.ts
-================
-import { AxiosRequestConfig } from 'axios';
-⋮----
-import { BaseRestClient } from './lib/BaseRestClient.js';
-import {
-  getParamsFromURL,
-  REST_CLIENT_TYPE_ENUM,
-  RestClientOptions,
-  RestClientType,
-} from './lib/requestUtils.js';
-import {
-  CBAppDepositFundsRequest,
-  CBAppSendMoneyRequest,
-  CBAppTransferMoneyRequest,
-  CBAppWithdrawFundsRequest,
-} from './types/request/coinbase-app-client.js';
-import {
-  CBAppAccount,
-  CBAppAddress,
-  CBAppCoinbaseOneSubscription,
-  CBAppCryptocurrency,
-  CBAppDepositWithdrawal,
-  CBAppFiatCurrency,
-  CBAppPagination,
-  CBAppTransaction,
-  CBAppTransfer,
-} from './types/response/coinbase-app-client.js';
-⋮----
-/**
- * REST client for Coinbase's Coinbase App API:
- * https://docs.cdp.coinbase.com/coinbase-app/docs/welcome
- */
-export class CBAppClient extends BaseRestClient
-⋮----
-constructor(
-    restClientOptions: RestClientOptions = {},
-    requestOptions: AxiosRequestConfig = {},
-  )
-⋮----
-// Some endpoints return a warning if a version header isn't included: https://docs.cdp.coinbase.com/coinbase-app/docs/versioning
-// Currently set to a date from the changelog: https://docs.cdp.coinbase.com/coinbase-app/docs/changelog
-⋮----
-getClientType(): RestClientType
-⋮----
-/**
-   *
-   * Account Endpoints
-   *
-   */
-⋮----
-/**
-   * List Accounts
-   *
-   * List a current user's accounts to which the authentication method has access to.
-   *
-   * This endpoint is paginated. In case you are calling it first time, leave paginationURL empty.
-   * If you are paginating, provide the paginationURL value from the previous response and you will receive the next page of accounts.
-   */
-getAccounts(params?: {
-    paginationURL?: string;
-    starting_after?: string;
-  }): Promise<{
-    data: CBAppAccount[];
-    pagination: CBAppPagination;
-  }>
-⋮----
-/**
-   * Show Account
-   *
-   * Get a current user's account by account ID or currency string.
-   */
-getAccount(params: { account_id: string }): Promise<{
-    data: CBAppAccount;
-  }>
-⋮----
-/**
-   *
-   * Address Endpoints
-   *
-   */
-⋮----
-/**
-   * Create Address
-   *
-   * Creates a new address for an account. Addresses can be created for wallet account types.
-   */
-createAddress(params: { account_id: string; name?: string }): Promise<{
-    data: CBAppAddress;
-  }>
-⋮----
-/**
-   * List Addresses
-   *
-   * Lists addresses for an account.
-   *
-   * This endpoint is paginated. In case you are calling it first time, leave paginationURL empty.
-   * If you are paginating, provide the paginationURL value from the previous response and you will receive the next page of addresses.
-   */
-getAddresses(params: {
-    account_id: string;
-    paginationURL?: string;
-  }): Promise<{
-    pagination: CBAppPagination;
-    data: CBAppAddress[];
-  }>
-⋮----
-/**
-   * Show Address
-   *
-   * Get an single address for an account.
-   * A regular cryptocurrency address can be used in place of address_id but the address must be associated with the correct account.
-   *
-   * !! An address can only be associated with one account. See Create Address to create new addresses.
-   */
-getAddress(params: { account_id: string; addressId: string }): Promise<{
-    data: CBAppAddress;
-  }>
-⋮----
-/**
-   * List Address Transactions
-   *
-   * List transactions that have been sent to a specific address.
-   * A regular cryptocurrency address can be used in place of address_id but the address must be associated with the correct account.
-   *
-   * This endpoint is paginated. In case you are calling it first time, leave paginationURL empty.
-   * If you are paginating, provide the paginationURL value from the previous response and you will receive the next page of transactions.
-   */
-getAddressTransactions(params: {
-    account_id: string;
-    addressId: string;
-    paginationURL?: string;
-  }): Promise<{
-    pagination: CBAppPagination;
-    data: CBAppTransaction[];
-  }>
-⋮----
-/**
-   *
-   * Transactions Endpoints
-   *
-   */
-⋮----
-/**
-   * Send Money
-   *
-   * Send funds to a network address for any Coinbase supported asset, or email address of the recipient.
-   * No transaction fees are required for off-blockchain cryptocurrency transactions.
-   *
-   * TRAVEL RULE DATA GUIDE: https://docs.cdp.coinbase.com/coinbase-app/docs/coinbase-app-travel-rule
-   */
-sendMoney(
-    params: CBAppSendMoneyRequest,
-  ): Promise<{ data: CBAppTransaction }>
-⋮----
-/**
-   * Transfer Money
-   *
-   * Transfer any Coinbase supported digital asset between two of a single user's accounts.
-   * Accounts must support the same currency for transfers to be successful.
-   */
-transferMoney(
-    params: CBAppTransferMoneyRequest,
-  ): Promise<{ data: CBAppTransaction }>
-⋮----
-/**
-   * List Transactions
-   *
-   * Lists the transactions of an account by account ID.
-   *
-   * This endpoint is paginated. In case you are calling it first time, leave paginationURL empty.
-   * If you are paginating, provide the paginationURL value from the previous response and you will receive the next page of transactions.
-   */
-getTransactions(params: {
-    account_id: string;
-    paginationURL?: string;
-  }): Promise<{
-    pagination: CBAppPagination;
-    data: CBAppTransaction[];
-  }>
-⋮----
-/**
-   * Show Transaction
-   *
-   * Get a single transaction for an account.
-   */
-getTransaction(params: {
-    account_id: string;
-    transactionId: string;
-  }): Promise<{
-    data: CBAppTransaction;
-  }>
-⋮----
-/**
-   *
-   * Deposits Endpoints
-   *
-   */
-⋮----
-/**
-   * Deposit Funds
-   *
-   * Deposits user-defined amount of funds to a fiat account.
-   */
-depositFunds(params: CBAppDepositFundsRequest): Promise<CBAppTransfer>
-⋮----
-/**
-   * Commit Deposit
-   *
-   * Completes a deposit that is created in commit: false state.
-   */
-commitDeposit(params: {
-    account_id: string;
-    deposit_id: string;
-  }): Promise<CBAppTransfer>
-⋮----
-/**
-   * List Deposits
-   *
-   * Lists fiat deposits for an account.
-   *
-   * This endpoint is paginated. In case you are calling it first time, leave paginationURL empty.
-   * If you are paginating, provide the paginationURL value from the previous response and you will receive the next page of deposits.
-   */
-getDeposits(params: { account_id: string; paginationURL?: string }): Promise<{
-    pagination: CBAppPagination;
-    data: CBAppDepositWithdrawal[];
-  }>
-⋮----
-/**
-   * Show Deposit
-   *
-   * Get one deposit by deposit Id.
-   */
-getDeposit(params: { account_id: string; deposit_id: string }): Promise<{
-    data: CBAppDepositWithdrawal;
-  }>
-⋮----
-/**
-   *
-   * Withdrawals Endpoints
-   *
-   */
-⋮----
-/**
-   * Withdraw Funds
-   *
-   * Withdraws a user-defined amount of funds from a fiat account.
-   */
-withdrawFunds(params: CBAppWithdrawFundsRequest): Promise<CBAppTransfer>
-⋮----
-/**
-   * Commit Withdrawal
-   *
-   * Completes a withdrawal that is created in commit: false state.
-   */
-commitWithdrawal(params: {
-    account_id: string;
-    withdrawal_id: string;
-  }): Promise<CBAppTransfer>
-⋮----
-/**
-   * List Withdrawals
-   *
-   * Lists withdrawals for an account.
-   *
-   * This endpoint is paginated. In case you are calling it first time, leave paginationURL empty.
-   * If you are paginating, provide the paginationURL value from the previous response and you will receive the next page of withdrawals.
-   */
-getWithdrawals(params: {
-    account_id: string;
-    paginationURL?: string;
-  }): Promise<{
-    pagination: CBAppPagination;
-    data: CBAppDepositWithdrawal[];
-  }>
-⋮----
-/**
-   * Show Withdrawal
-   *
-   * Get a single withdrawal.
-   */
-getWithdrawal(params: {
-    account_id: string;
-    withdrawal_id: string;
-  }): Promise<{
-    data: CBAppDepositWithdrawal;
-  }>
-⋮----
-/**
-   *
-   * Subscriptions Endpoints
-   *
-   */
-⋮----
-/**
-   * Get Coinbase One Subscription
-   *
-   * Returns a user's Coinbase One subscription status, tier, and current period end.
-   * Requires OAuth2 scope: wallet:subscription:read
-   */
-getCoinbaseOneSubscription(): Promise<{
-    data: CBAppCoinbaseOneSubscription;
-  }>
-⋮----
-/**
-   *
-   * DATA - Currencies Endpoints
-   *
-   */
-⋮----
-/**
-   * Get Fiat Currencies
-   *
-   * Lists known fiat currencies. Currency codes conform to the ISO 4217 standard where possible.
-   * Currencies with no representation in ISO 4217 may use a custom code.
-   */
-getFiatCurrencies(): Promise<{
-    data: CBAppFiatCurrency[];
-  }>
-⋮----
-/**
-   * Get Cryptocurrencies
-   *
-   * Lists known cryptocurrencies.
-   */
-getCryptocurrencies(): Promise<CBAppCryptocurrency[]>
-⋮----
-/**
-   *
-   * DATA- Exchange rates Endpoints
-   *
-   */
-⋮----
-/**
-   * Get Exchange Rates
-   *
-   * Get current exchange rates. Default base currency is USD but it can be defined as any supported currency.
-   * Returned rates will define the exchange rate for one unit of the base currency.
-   */
-getExchangeRates(params?: { currency?: string }): Promise<{
-    data: {
-      currency: string;
-      rates: { [key: string]: string };
-    };
-  }>
-⋮----
-/**
-   *
-   * DATA - Prices Endpoints
-   *
-   */
-⋮----
-/**
-   * Get Buy Price
-   *
-   * Get the total price to buy one bitcoin or ether.
-   * This endpoint doesn't require authentication.
-   */
-getBuyPrice(params: { currencyPair: string }): Promise<{
-    data: {
-      amount: string;
-      currency: string;
-    };
-  }>
-⋮----
-/**
-   * Get Sell Price
-   *
-   * Get the total price to sell one bitcoin or ether.
-   * This endpoint doesn't require authentication.
-   */
-getSellPrice(params: { currencyPair: string }): Promise<{
-    data: {
-      amount: string;
-      currency: string;
-    };
-  }>
-⋮----
-/**
-   * Get Spot Price
-   *
-   * Get the current market price for bitcoin. This is usually somewhere in between the buy and sell price.
-   * This endpoint doesn't require authentication.
-   */
-getSpotPrice(params: { currencyPair: string; date?: string }): Promise<{
-    data: {
-      amount: string;
-      currency: string;
-    };
-  }>
-⋮----
-/**
-   *
-   * DATA - Time Endpoints
-   *
-   */
-⋮----
-/**
-   * Get Current Time
-   *
-   * Get the API server time.
-   * This endpoint doesn't require authentication.
-   */
-getCurrentTime(): Promise<{
-    data: {
-      iso: string;
-      epoch: number;
-    };
-  }>
 
 ================
 File: src/CBExchangeClient.ts
@@ -6383,6 +5668,18 @@ logout(
 private setupDefaultEventListeners()
 
 ================
+File: webpack/webpack.config.cjs
+================
+function generateConfig(name)
+⋮----
+// Add '.ts' and '.tsx' as resolvable extensions.
+⋮----
+// Node.js core modules not available in browsers
+// The REST client's https.Agent (for keepAlive) is Node.js-only and won't work in browsers
+⋮----
+// Code is already transpiled from TypeScript, no additional loaders needed
+
+================
 File: .npmrc
 ================
 min-release-age=30
@@ -6565,6 +5862,416 @@ addTopic(key: WsKey, topic: TWSTopicSubscribeEventArgs)
 deleteTopic(key: WsKey, topic: TWSTopicSubscribeEventArgs)
 ⋮----
 // Check if we're subscribed to a topic like this
+
+================
+File: src/lib/BaseWSClient.ts
+================
+import EventEmitter from 'events';
+import WebSocket from 'isomorphic-ws';
+⋮----
+import {
+  WebsocketClientOptions,
+  WSClientConfigurableOptions,
+} from '../types/websockets/client.js';
+import { WsOperation } from '../types/websockets/requests.js';
+import { WS_LOGGER_CATEGORY } from '../WebsocketClient.js';
+import { DefaultLogger } from './websocket/logger.js';
+import {
+  isMessageEvent,
+  MessageEventLike,
+  safeTerminateWs,
+  WsTopicRequest,
+  WsTopicRequestOrStringTopic,
+} from './websocket/websocket-util.js';
+import { WsStore } from './websocket/WsStore.js';
+import {
+  WSConnectedResult,
+  WsConnectionStateEnum,
+} from './websocket/WsStore.types.js';
+⋮----
+interface WSClientEventMap<WsKey extends string> {
+  /** Connection opened. If this connection was previously opened and reconnected, expect the reconnected event instead */
+  open: (evt: { wsKey: WsKey; event: any }) => void;
+  /** Reconnecting a dropped connection */
+  reconnect: (evt: { wsKey: WsKey; event: any }) => void;
+  /** Successfully reconnected a connection that dropped */
+  reconnected: (evt: { wsKey: WsKey; event: any }) => void;
+  /** Connection closed */
+  close: (evt: { wsKey: WsKey; event: any }) => void;
+  /** Received reply to websocket command (e.g. after subscribing to topics) */
+  response: (response: any & { wsKey: WsKey }) => void;
+  /** Received data for topic */
+  update: (response: any & { wsKey: WsKey }) => void;
+  /** Exception from ws client OR custom listeners (e.g. if you throw inside your event handler) */
+  exception: (response: any & { wsKey: WsKey }) => void;
+  error: (response: any & { wsKey: WsKey }) => void;
+  /** Confirmation that a connection successfully authenticated */
+  authenticated: (event: { wsKey: WsKey; event: any }) => void;
+}
+⋮----
+/** Connection opened. If this connection was previously opened and reconnected, expect the reconnected event instead */
+⋮----
+/** Reconnecting a dropped connection */
+⋮----
+/** Successfully reconnected a connection that dropped */
+⋮----
+/** Connection closed */
+⋮----
+/** Received reply to websocket command (e.g. after subscribing to topics) */
+⋮----
+/** Received data for topic */
+⋮----
+/** Exception from ws client OR custom listeners (e.g. if you throw inside your event handler) */
+⋮----
+/** Confirmation that a connection successfully authenticated */
+⋮----
+export interface EmittableEvent<TEvent = any> {
+  eventType:
+    | 'response'
+    | 'update'
+    | 'exception'
+    | 'authenticated'
+    | 'connectionReady'; // tied to "requireConnectionReadyConfirmation"
+  event: TEvent;
+}
+⋮----
+| 'connectionReady'; // tied to "requireConnectionReadyConfirmation"
+⋮----
+// Type safety for on and emit handlers: https://stackoverflow.com/a/61609010/880837
+export interface BaseWebsocketClient<TWSKey extends string> {
+  on<U extends keyof WSClientEventMap<TWSKey>>(
+    event: U,
+    listener: WSClientEventMap<TWSKey>[U],
+  ): this;
+
+  emit<U extends keyof WSClientEventMap<TWSKey>>(
+    event: U,
+    ...args: Parameters<WSClientEventMap<TWSKey>[U]>
+  ): boolean;
+}
+⋮----
+on<U extends keyof WSClientEventMap<TWSKey>>(
+    event: U,
+    listener: WSClientEventMap<TWSKey>[U],
+  ): this;
+⋮----
+emit<U extends keyof WSClientEventMap<TWSKey>>(
+    event: U,
+    ...args: Parameters<WSClientEventMap<TWSKey>[U]>
+  ): boolean;
+⋮----
+/**
+ * Users can conveniently pass topics as strings or objects (object has topic name + optional params).
+ *
+ * This method normalises topics into objects (object has topic name + optional params).
+ */
+function getNormalisedTopicRequests(
+  wsTopicRequests: WsTopicRequestOrStringTopic<string>[],
+): WsTopicRequest<string>[]
+⋮----
+// passed as string, convert to object
+⋮----
+// Match the string form even when an object omits its optional payload.
+⋮----
+type WSTopic = string;
+⋮----
+// eslint-disable-next-line @typescript-eslint/no-unsafe-declaration-merging
+export abstract class BaseWebsocketClient<
+TWSKey extends string,
+⋮----
+constructor(
+    options?: WSClientConfigurableOptions,
+    logger?: typeof DefaultLogger,
+  )
+⋮----
+// Requires a confirmation "response" from the ws connection before assuming it is ready
+⋮----
+// Automatically auth after opening a connection?
+⋮----
+// Automatically include auth/sign with every WS request
+⋮----
+// Automatically re-auth WS API, if we were auth'd before and get reconnected
+⋮----
+protected abstract sendPingEvent(wsKey: TWSKey, ws: WebSocket): void;
+⋮----
+protected abstract sendPongEvent(wsKey: TWSKey, ws: WebSocket): void;
+⋮----
+protected abstract isWsPong(data: any, wsKey: TWSKey): boolean;
+⋮----
+protected abstract isWsPing(data: any, wsKey: TWSKey): boolean;
+⋮----
+protected abstract getWsAuthRequestEvent(wsKey: TWSKey): Promise<object>;
+⋮----
+protected abstract isPrivateTopicRequest(
+    request: WsTopicRequest<WSTopic>,
+    wsKey: TWSKey,
+  ): boolean;
+⋮----
+/**
+   * Returns a list of string events that can be individually sent upstream to complete subscribing/unsubscribing/etc to these topics
+   */
+protected abstract getWsOperationEventsForTopics(
+    topics: WsTopicRequest<WSTopic>[],
+    wsKey: TWSKey,
+    operation: WsOperation,
+  ): Promise<string[]>;
+⋮----
+protected abstract getPrivateWSKeys(): TWSKey[];
+⋮----
+protected abstract getWsUrl(wsKey: TWSKey): Promise<string>;
+⋮----
+protected abstract getMaxTopicsPerSubscribeEvent(
+    wsKey: TWSKey,
+  ): number | null;
+⋮----
+/**
+   * Abstraction called to sort ws events into emittable event types (response to a request, data update, etc)
+   */
+protected abstract resolveEmittableEvents(
+    wsKey: TWSKey,
+    event: MessageEventLike,
+  ): EmittableEvent[];
+⋮----
+/**
+   * Request connection of all dependent (public & private) websockets, instead of waiting for automatic connection by library
+   */
+protected abstract connectAll(): Promise<(WSConnectedResult | undefined)[]>;
+⋮----
+protected isPrivateWsKey(wsKey: TWSKey): boolean
+⋮----
+/** Whether this connection needs a separate authentication exchange before subscribing. */
+protected authPrivateConnectionsOnConnect(wsKey: TWSKey): boolean
+⋮----
+/** Returns auto-incrementing request ID, used to track promise references for async requests */
+protected getNewRequestId(): string
+⋮----
+protected abstract sendWSAPIRequest(
+    wsKey: TWSKey,
+    channel: WSTopic,
+    params?: any,
+  ): Promise<unknown>;
+⋮----
+protected abstract sendWSAPIRequest(
+    wsKey: TWSKey,
+    channel: WSTopic,
+    params: any,
+  ): Promise<unknown>;
+⋮----
+/**
+   * Subscribe to one or more topics on a WS connection (identified by WS Key).
+   *
+   * - Topics are automatically cached
+   * - Connections are automatically opened, if not yet connected
+   * - Authentication is automatically handled
+   * - Topics are automatically resubscribed to, if something happens to the connection, unless you call unsubsribeTopicsForWsKey(topics, key).
+   *
+   * @param wsTopicRequests array of topics to subscribe to
+   * @param wsKey ws key referring to the ws connection these topics should be subscribed on
+   */
+public subscribeTopicsForWsKey(
+    wsTopicRequests: WsTopicRequestOrStringTopic<WSTopic>[],
+    wsKey: TWSKey,
+  )
+⋮----
+// Store topics, so future automation (post-auth, post-reconnect) has everything needed to resubscribe automatically
+⋮----
+// start connection process if it hasn't yet begun. Topics are automatically subscribed to on-connect
+⋮----
+// Subscribe should happen automatically once connected, nothing to do here after topics are added to wsStore.
+⋮----
+/**
+       * Are we in the process of connection? Nothing to send yet.
+       */
+⋮----
+// We're connected. Check if auth is needed and if already authenticated
+⋮----
+/**
+       * If not authenticated yet and auth is required, don't request topics yet.
+       *
+       * Auth should already automatically be in progress, so no action needed from here. Topics will automatically subscribe post-auth success.
+       */
+⋮----
+// Finally, request subscription to topics if the connection is healthy and ready
+⋮----
+protected unsubscribeTopicsForWsKey(
+    wsTopicRequests: WsTopicRequestOrStringTopic<string>[],
+    wsKey: TWSKey,
+  )
+⋮----
+// Remove topics before checking the connection, so reconnect cannot restore cancelled subscriptions.
+⋮----
+// If not connected, don't need to do anything.
+// Removing the topic from the store is enough to stop it from being resubscribed to on reconnect.
+⋮----
+// We're connected. Check if auth is needed and if already authenticated
+⋮----
+/**
+       * If not authenticated yet and auth is required, don't need to do anything.
+       * We don't subscribe to topics until auth is complete anyway.
+       */
+⋮----
+// Finally, request subscription to topics if the connection is healthy and ready
+⋮----
+/**
+   * Splits topic requests into two groups, public & private topic requests
+   */
+private sortTopicRequestsIntoPublicPrivate(
+    wsTopicRequests: WsTopicRequest<string>[],
+    wsKey: TWSKey,
+  ): {
+    publicReqs: WsTopicRequest<string>[];
+    privateReqs: WsTopicRequest<string>[];
+  }
+⋮----
+/** Get the WsStore that tracks websockets & topics */
+public getWsStore(): WsStore<TWSKey, WsTopicRequest<string>>
+⋮----
+public close(wsKey: TWSKey, force?: boolean)
+⋮----
+public closeAll(force?: boolean)
+⋮----
+public isConnected(wsKey: TWSKey): boolean
+⋮----
+/**
+   * Request connection to a specific websocket, instead of waiting for automatic connection.
+   */
+public async connect(wsKey: TWSKey): Promise<WSConnectedResult | undefined>
+⋮----
+// Important: don't check for RECONNECTING here, or this clashes with reconnectWithDelay()!
+⋮----
+private connectToWsUrl(url: string, wsKey: TWSKey): WebSocket
+⋮----
+private parseWsError(context: string, error: any, wsKey: TWSKey)
+⋮----
+/** Get a signature, build the auth request and send it */
+protected async sendAuthRequest(wsKey: TWSKey): Promise<unknown>
+⋮----
+// Create before signing, so concurrent callers await the same exchange.
+⋮----
+// Automatic auth is also used without a promise consumer.
+⋮----
+// Signing is asynchronous. Never send an old connection's auth on a new socket.
+⋮----
+private reconnectWithDelay(wsKey: TWSKey, connectionDelayMs: number)
+⋮----
+private ping(wsKey: TWSKey)
+⋮----
+protected clearTimers(wsKey: TWSKey)
+⋮----
+// Send a ping at intervals
+private clearPingTimer(wsKey: TWSKey)
+⋮----
+// Expect a pong within a time limit
+private clearPongTimer(wsKey: TWSKey)
+⋮----
+// this.logger.trace(`Cleared pong timeout for "${wsKey}"`);
+⋮----
+// this.logger.trace(`No active pong timer for "${wsKey}"`);
+⋮----
+/**
+   * Simply builds and sends subscribe events for a list of topics for a ws key
+   *
+   * @private Use the `subscribe(topics)` or `subscribeTopicsForWsKey(topics, wsKey)` method to subscribe to topics. Send WS message to subscribe to topics.
+   */
+private async requestSubscribeTopics(
+    wsKey: TWSKey,
+    topics: WsTopicRequest<string>[],
+  )
+⋮----
+// Automatically splits requests into smaller batches, if needed
+⋮----
+// `Subscribing to ${topics.length} "${wsKey}" topics in ${subscribeWsMessages.length} batches.`, // Events: "${JSON.stringify(topics)}"
+⋮----
+/**
+   * Simply builds and sends unsubscribe events for a list of topics for a ws key
+   *
+   * @private Use the `unsubscribe(topics)` method to unsubscribe from topics. Send WS message to unsubscribe from topics.
+   */
+private async requestUnsubscribeTopics(
+    wsKey: TWSKey,
+    wsTopicRequests: WsTopicRequest<string>[],
+  )
+⋮----
+/**
+   * Try sending a string event on a WS connection (identified by the WS Key)
+   */
+public tryWsSend(wsKey: TWSKey, wsMessage: string, throwExceptions = false)
+⋮----
+private async onWsOpen(event: any, wsKey: TWSKey)
+⋮----
+private onWsPing(_event: any, wsKey: TWSKey, ws: WebSocket, source: string)
+⋮----
+private onWsPong(_event: any, wsKey: TWSKey, source: string)
+⋮----
+/**
+   * Called automatically once a connection is ready.
+   * - Some exchanges are ready immediately after the connections open.
+   * - Some exchanges send an event to confirm the connection is ready for us.
+   *
+   * This method is called to act when the connection is ready. Use `requireConnectionReadyConfirmation` to control how this is called.
+   */
+private async onWsReadyForEvents(wsKey: TWSKey)
+⋮----
+// Resolve & cleanup deferred "connection attempt in progress" promise
+⋮----
+// Remove before resolving, in case there's more requests queued
+⋮----
+// Some websockets require an auth packet to be sent after opening the connection
+⋮----
+// Errors are surfaced by the auth parser or sender; automatic connections
+// have no caller to consume a rejected auth promise.
+⋮----
+// Reconnect to topics known before it connected
+⋮----
+// Request sub to public topics, if any
+⋮----
+// Request sub to private topics, if auth on connect isn't needed
+⋮----
+/**
+   * Handle subscription to private topics _after_ authentication successfully completes asynchronously.
+   *
+   * Only used for exchanges that require auth before sending private topic subscription requests
+   */
+private onWsAuthenticated(
+    wsKey: TWSKey,
+    event: { isWSAPI?: boolean; WSAPIAuthChannel?: string },
+  )
+⋮----
+private onWsMessage(event: unknown, wsKey: TWSKey, ws: WebSocket)
+⋮----
+// any message can clear the pong timer - wouldn't get a message if the ws wasn't working
+⋮----
+// console.log(`raw event: `, { data, dataType, emittableEvents });
+⋮----
+protected onWsClose(event: unknown, wsKey: TWSKey)
+⋮----
+// clean up any pending promises for this connection
+⋮----
+// clean up any pending promises for this connection
+⋮----
+// This was an intentional close, delete all state for this connection, as if it never existed:
+⋮----
+private getWs(wsKey: TWSKey)
+⋮----
+private setWsState(wsKey: TWSKey, state: WsConnectionStateEnum)
+⋮----
+/**
+   * Promise-driven method to assert that a ws has successfully connected (will await until connection is open)
+   */
+protected async assertIsConnected(wsKey: TWSKey): Promise<unknown>
+⋮----
+// Already in progress? Await shared promise and retry
+⋮----
+// Start connection, it should automatically store/return a promise.
+⋮----
+/**
+   * Wait for the shared authentication exchange, starting it only when needed.
+   * Explicit auth calls can force renewal; an in-progress exchange is still shared.
+   */
+public async assertIsAuthenticated(
+    wsKey: TWSKey,
+    forceReauth = false,
+  ): Promise<unknown>
 
 ================
 File: src/types/request/advanced-trade-client.ts
@@ -15752,6 +15459,317 @@ export interface AdvTradeGlobalGetUserTradesByInstrumentAndTimeResult {
 }
 
 ================
+File: src/types/response/coinbase-app-client.ts
+================
+export interface CBAppPagination {
+  ending_before?: string | null;
+  starting_after?: string | null;
+  limit?: number;
+  order?: string;
+  previous_uri: string | null;
+  next_uri: string | null;
+}
+⋮----
+/**
+ *
+ * Account Endpoints
+ *
+ */
+⋮----
+interface AccountCurrency {
+  address_regex: string;
+  asset_id: string;
+  code: string;
+  color: string;
+  exponent: number;
+  name: string;
+  slug: string;
+  sort_index: number;
+  type: string;
+}
+⋮----
+interface AccountBalance {
+  amount: string;
+  currency: string;
+}
+⋮----
+export interface CBAppAccount {
+  id: string;
+  name: string;
+  primary: boolean;
+  type: string;
+  currency: AccountCurrency;
+  balance: AccountBalance;
+  created_at: string;
+  updated_at: string;
+  resource: string;
+  resource_path: string;
+  ready: boolean;
+}
+⋮----
+/**
+ *
+ * Address Endpoints
+ *
+ */
+⋮----
+export interface CBAppAddress {
+  id: string;
+  address: string;
+  name?: string;
+  network: string;
+  created_at: string;
+  updated_at: string;
+  resource: string;
+  resource_path: string;
+}
+⋮----
+/**
+ *
+ * Transactions Endpoints
+ *
+ */
+⋮----
+interface TransactionAmount {
+  amount: string;
+  currency: string;
+}
+⋮----
+interface TransactionNetwork {
+  status: string;
+  name: string;
+  hash?: string;
+  transaction_fee?: TransactionAmount;
+  transaction_amount?: TransactionAmount;
+  network_name?: string;
+  status_description?: string | null;
+}
+⋮----
+interface TransactionFrom {
+  id: string;
+  resource: string;
+  resource_path?: string;
+}
+⋮----
+interface TransactionTo {
+  resource: string;
+  address?: string;
+  email?: string;
+  id?: string;
+  resource_path?: string;
+}
+⋮----
+interface TransactionDetails {
+  title: string;
+  subtitle: string;
+  header?: string;
+  health?: string;
+  subsidebar_label?: string | null;
+}
+⋮----
+interface AdvancedTradeFill {
+  fill_price: string;
+  product_id: string;
+  order_id: string;
+  commission: string;
+  order_side: 'BUY' | 'SELL';
+}
+⋮----
+export interface CBAppTransaction {
+  id: string;
+  type: string;
+  status: string;
+  amount: TransactionAmount;
+  native_amount: TransactionAmount;
+  description: string | null;
+  created_at: string;
+  updated_at: string;
+  resource: string;
+  resource_path: string;
+  network?: TransactionNetwork;
+  from?: TransactionFrom;
+  to?: TransactionTo;
+  details?: TransactionDetails;
+  instant_exchange?: boolean;
+  advanced_trade_fill?: AdvancedTradeFill;
+  cancelable?: boolean;
+  idem?: string;
+}
+⋮----
+/**
+ *
+ * Deposits/Withdrawal Endpoints
+ *
+ */
+⋮----
+interface DepositWithdrawalPaymentMethod {
+  id: string;
+  resource: string;
+  resource_path: string;
+}
+⋮----
+interface DepositWithdrawalTransaction {
+  id: string;
+  resource: string;
+  resource_path: string;
+}
+⋮----
+interface DepositWithdrawalAmountCurrency {
+  amount: string;
+  currency: string;
+}
+⋮----
+export interface CBAppDepositWithdrawal {
+  id: string;
+  status: string;
+  payment_method: DepositWithdrawalPaymentMethod;
+  transaction: DepositWithdrawalTransaction;
+  amount: DepositWithdrawalAmountCurrency;
+  subtotal: DepositWithdrawalAmountCurrency;
+  created_at: string;
+  updated_at: string;
+  resource: string;
+  resource_path: string;
+  committed: boolean;
+  fee: DepositWithdrawalAmountCurrency;
+  payout_at: string;
+}
+⋮----
+interface TransferAmount {
+  value: string;
+  currency: string;
+}
+⋮----
+interface TransferOwner {
+  id: string;
+  uuid: string;
+  user_uuid: string;
+  type: string;
+}
+⋮----
+interface TransferLedgerAccount {
+  account_id: string;
+  currency: string;
+  owner: TransferOwner;
+}
+⋮----
+interface TransferExternalPaymentMethod {
+  payment_method_id: string;
+}
+⋮----
+interface TransferSource {
+  type: string;
+  network: string;
+  payment_method_id: string;
+  external_payment_method: TransferExternalPaymentMethod;
+}
+⋮----
+interface TransferTarget {
+  type: string;
+  network: string;
+  payment_method_id: string;
+  ledger_account: TransferLedgerAccount;
+}
+⋮----
+interface TransferFee {
+  title: string;
+  description: string;
+  amount: TransferAmount;
+  type: string;
+}
+⋮----
+export interface CBAppTransferDepositWithdrawal {
+  user_entered_amount: TransferAmount;
+  amount: TransferAmount;
+  total: TransferAmount;
+  subtotal: TransferAmount;
+  idem: string;
+  committed: boolean;
+  id: string;
+  instant: boolean;
+  source: TransferSource;
+  target: TransferTarget;
+  payout_at: string;
+  status: string;
+  user_reference: string;
+  type: string;
+  created_at: string | null;
+  updated_at: string | null;
+  user_warnings: any[];
+  fees: any[];
+  total_fee: TransferFee;
+  cancellation_reason: string | null;
+  hold_days: number;
+  nextStep: any | null;
+  checkout_url: string;
+  requires_completion_step: boolean;
+}
+⋮----
+export interface CBAppTransfer {
+  transfer: CBAppTransferDepositWithdrawal;
+}
+/**
+ *
+ * Subscriptions Endpoints
+ *
+ */
+⋮----
+export interface CBAppCoinbaseOneSubscription {
+  status: string;
+  tier: string;
+  current_period_end: string;
+}
+⋮----
+/**
+ *
+ * DATA - Currencies Endpoints
+ *
+ */
+⋮----
+export interface CBAppFiatCurrency {
+  id: string;
+  name: string;
+  min_size: string;
+}
+⋮----
+export interface CBAppCryptocurrency {
+  code: string;
+  name: string;
+  color: string;
+  sort_index: number;
+  exponent: number;
+  type: string;
+  address_regex: string;
+  asset_id: string;
+}
+⋮----
+/**
+ *
+ * DATA- Exchange rates Endpoints
+ *
+ */
+⋮----
+/**
+ *
+ * DATA - Prices Endpoints
+ *
+ */
+⋮----
+export interface CBAppPriceResponse {
+  data: {
+    amount: string;
+    base: string;
+    currency: string;
+  };
+}
+⋮----
+/**
+ *
+ * DATA - Time Endpoints
+ *
+ */
+
+================
 File: src/types/websockets/wsAPI.ts
 ================
 import { WS_KEY_MAP } from '../../lib/websocket/websocket-util.js';
@@ -16487,16 +16505,435 @@ export interface OrderConfiguration {
 export type CustomOrderIdProperty = 'client_order_id' | 'client_oid' | 'label';
 
 ================
-File: webpack/webpack.config.cjs
+File: src/CBAppClient.ts
 ================
-function generateConfig(name)
+import { AxiosRequestConfig } from 'axios';
 ⋮----
-// Add '.ts' and '.tsx' as resolvable extensions.
+import { BaseRestClient } from './lib/BaseRestClient.js';
+import {
+  getParamsFromURL,
+  REST_CLIENT_TYPE_ENUM,
+  RestClientOptions,
+  RestClientType,
+} from './lib/requestUtils.js';
+import {
+  CBAppDepositFundsRequest,
+  CBAppSendMoneyRequest,
+  CBAppTransferMoneyRequest,
+  CBAppWithdrawFundsRequest,
+} from './types/request/coinbase-app-client.js';
+import {
+  CBAppAccount,
+  CBAppAddress,
+  CBAppCoinbaseOneSubscription,
+  CBAppCryptocurrency,
+  CBAppDepositWithdrawal,
+  CBAppFiatCurrency,
+  CBAppPagination,
+  CBAppPriceResponse,
+  CBAppTransaction,
+  CBAppTransfer,
+} from './types/response/coinbase-app-client.js';
 ⋮----
-// Node.js core modules not available in browsers
-// The REST client's https.Agent (for keepAlive) is Node.js-only and won't work in browsers
+/**
+ * REST client for Coinbase's Coinbase App API:
+ * https://docs.cdp.coinbase.com/coinbase-app/docs/welcome
+ */
+export class CBAppClient extends BaseRestClient
 ⋮----
-// Code is already transpiled from TypeScript, no additional loaders needed
+constructor(
+    restClientOptions: RestClientOptions = {},
+    requestOptions: AxiosRequestConfig = {},
+  )
+⋮----
+// Some endpoints return a warning if a version header isn't included: https://docs.cdp.coinbase.com/coinbase-app/docs/versioning
+// Currently set to a date from the changelog: https://docs.cdp.coinbase.com/coinbase-app/docs/changelog
+⋮----
+getClientType(): RestClientType
+⋮----
+/**
+   *
+   * Account Endpoints
+   *
+   */
+⋮----
+/**
+   * List Accounts
+   *
+   * List a current user's accounts to which the authentication method has access to.
+   *
+   * This endpoint is paginated. In case you are calling it first time, leave paginationURL empty.
+   * If you are paginating, provide the paginationURL value from the previous response and you will receive the next page of accounts.
+   */
+getAccounts(params?: {
+    paginationURL?: string;
+    starting_after?: string;
+  }): Promise<{
+    data: CBAppAccount[];
+    pagination: CBAppPagination;
+  }>
+⋮----
+/**
+   * Show Account
+   *
+   * Get a current user's account by account ID or currency string.
+   */
+getAccount(params: { account_id: string }): Promise<{
+    data: CBAppAccount;
+  }>
+⋮----
+/**
+   *
+   * Address Endpoints
+   *
+   */
+⋮----
+/**
+   * Create Address
+   *
+   * Creates a new address for an account. Addresses can be created for wallet account types.
+   */
+createAddress(params: { account_id: string; name?: string }): Promise<{
+    data: CBAppAddress;
+  }>
+⋮----
+/**
+   * List Addresses
+   *
+   * Lists addresses for an account.
+   *
+   * This endpoint is paginated. In case you are calling it first time, leave paginationURL empty.
+   * If you are paginating, provide the paginationURL value from the previous response and you will receive the next page of addresses.
+   */
+getAddresses(params: {
+    account_id: string;
+    paginationURL?: string;
+  }): Promise<{
+    pagination: CBAppPagination;
+    data: CBAppAddress[];
+  }>
+⋮----
+/**
+   * Show Address
+   *
+   * Get an single address for an account.
+   * A regular cryptocurrency address can be used in place of address_id but the address must be associated with the correct account.
+   *
+   * !! An address can only be associated with one account. See Create Address to create new addresses.
+   */
+getAddress(params: { account_id: string; addressId: string }): Promise<{
+    data: CBAppAddress;
+  }>
+⋮----
+/**
+   * List Address Transactions
+   *
+   * List transactions that have been sent to a specific address.
+   * A regular cryptocurrency address can be used in place of address_id but the address must be associated with the correct account.
+   *
+   * This endpoint is paginated. In case you are calling it first time, leave paginationURL empty.
+   * If you are paginating, provide the paginationURL value from the previous response and you will receive the next page of transactions.
+   */
+getAddressTransactions(params: {
+    account_id: string;
+    addressId: string;
+    paginationURL?: string;
+  }): Promise<{
+    pagination: CBAppPagination;
+    data: CBAppTransaction[];
+  }>
+⋮----
+/**
+   *
+   * Transactions Endpoints
+   *
+   */
+⋮----
+/**
+   * Send Money
+   *
+   * Send funds to a network address for any Coinbase supported asset, or email address of the recipient.
+   * No transaction fees are required for off-blockchain cryptocurrency transactions.
+   *
+   * TRAVEL RULE DATA GUIDE: https://docs.cdp.coinbase.com/coinbase-app/docs/coinbase-app-travel-rule
+   */
+sendMoney(
+    params: CBAppSendMoneyRequest,
+  ): Promise<{ data: CBAppTransaction }>
+⋮----
+/**
+   * Transfer Money
+   *
+   * Transfer any Coinbase supported digital asset between two of a single user's accounts.
+   * Accounts must support the same currency for transfers to be successful.
+   */
+transferMoney(
+    params: CBAppTransferMoneyRequest,
+  ): Promise<{ data: CBAppTransaction }>
+⋮----
+/**
+   * List Transactions
+   *
+   * Lists the transactions of an account by account ID.
+   *
+   * This endpoint is paginated. In case you are calling it first time, leave paginationURL empty.
+   * If you are paginating, provide the paginationURL value from the previous response and you will receive the next page of transactions.
+   */
+getTransactions(params: {
+    account_id: string;
+    paginationURL?: string;
+  }): Promise<{
+    pagination: CBAppPagination;
+    data: CBAppTransaction[];
+  }>
+⋮----
+/**
+   * Show Transaction
+   *
+   * Get a single transaction for an account.
+   */
+getTransaction(params: {
+    account_id: string;
+    transactionId: string;
+  }): Promise<{
+    data: CBAppTransaction;
+  }>
+⋮----
+/**
+   *
+   * Deposits Endpoints
+   *
+   */
+⋮----
+/**
+   * Deposit Funds
+   *
+   * Deposits user-defined amount of funds to a fiat account.
+   */
+depositFunds(params: CBAppDepositFundsRequest): Promise<CBAppTransfer>
+⋮----
+/**
+   * Commit Deposit
+   *
+   * Completes a deposit that is created in commit: false state.
+   */
+commitDeposit(params: {
+    account_id: string;
+    deposit_id: string;
+  }): Promise<CBAppTransfer>
+⋮----
+/**
+   * List Deposits
+   *
+   * Lists fiat deposits for an account.
+   *
+   * This endpoint is paginated. In case you are calling it first time, leave paginationURL empty.
+   * If you are paginating, provide the paginationURL value from the previous response and you will receive the next page of deposits.
+   */
+getDeposits(params: { account_id: string; paginationURL?: string }): Promise<{
+    pagination: CBAppPagination;
+    data: CBAppDepositWithdrawal[];
+  }>
+⋮----
+/**
+   * Show Deposit
+   *
+   * Get one deposit by deposit Id.
+   */
+getDeposit(params: { account_id: string; deposit_id: string }): Promise<{
+    data: CBAppDepositWithdrawal;
+  }>
+⋮----
+/**
+   *
+   * Withdrawals Endpoints
+   *
+   */
+⋮----
+/**
+   * Withdraw Funds
+   *
+   * Withdraws a user-defined amount of funds from a fiat account.
+   */
+withdrawFunds(params: CBAppWithdrawFundsRequest): Promise<CBAppTransfer>
+⋮----
+/**
+   * Commit Withdrawal
+   *
+   * Completes a withdrawal that is created in commit: false state.
+   */
+commitWithdrawal(params: {
+    account_id: string;
+    withdrawal_id: string;
+  }): Promise<CBAppTransfer>
+⋮----
+/**
+   * List Withdrawals
+   *
+   * Lists withdrawals for an account.
+   *
+   * This endpoint is paginated. In case you are calling it first time, leave paginationURL empty.
+   * If you are paginating, provide the paginationURL value from the previous response and you will receive the next page of withdrawals.
+   */
+getWithdrawals(params: {
+    account_id: string;
+    paginationURL?: string;
+  }): Promise<{
+    pagination: CBAppPagination;
+    data: CBAppDepositWithdrawal[];
+  }>
+⋮----
+/**
+   * Show Withdrawal
+   *
+   * Get a single withdrawal.
+   */
+getWithdrawal(params: {
+    account_id: string;
+    withdrawal_id: string;
+  }): Promise<{
+    data: CBAppDepositWithdrawal;
+  }>
+⋮----
+/**
+   *
+   * Subscriptions Endpoints
+   *
+   */
+⋮----
+/**
+   * Get Coinbase One Subscription
+   *
+   * Returns a user's Coinbase One subscription status, tier, and current period end.
+   * Requires OAuth2 scope: wallet:subscription:read
+   */
+getCoinbaseOneSubscription(): Promise<{
+    data: CBAppCoinbaseOneSubscription;
+  }>
+⋮----
+/**
+   *
+   * DATA - Currencies Endpoints
+   *
+   */
+⋮----
+/**
+   * Get Fiat Currencies
+   *
+   * Lists known fiat currencies. Currency codes conform to the ISO 4217 standard where possible.
+   * Currencies with no representation in ISO 4217 may use a custom code.
+   */
+getFiatCurrencies(): Promise<{
+    data: CBAppFiatCurrency[];
+  }>
+⋮----
+/**
+   * Get Cryptocurrencies
+   *
+   * Lists known cryptocurrencies.
+   */
+getCryptocurrencies(): Promise<CBAppCryptocurrency[]>
+⋮----
+/**
+   *
+   * DATA- Exchange rates Endpoints
+   *
+   */
+⋮----
+/**
+   * Get Exchange Rates
+   *
+   * Get current exchange rates. Default base currency is USD but it can be defined as any supported currency.
+   * Returned rates will define the exchange rate for one unit of the base currency.
+   */
+getExchangeRates(params?: { currency?: string }): Promise<{
+    data: {
+      currency: string;
+      rates: { [key: string]: string };
+    };
+  }>
+⋮----
+/**
+   *
+   * DATA - Prices Endpoints
+   *
+   */
+⋮----
+/**
+   * Get Buy Price
+   *
+   * Get the total price to buy one bitcoin or ether.
+   * This endpoint doesn't require authentication.
+   */
+getBuyPrice(params: { currencyPair: string }): Promise<CBAppPriceResponse>
+⋮----
+/**
+   * Get Sell Price
+   *
+   * Get the total price to sell one bitcoin or ether.
+   * This endpoint doesn't require authentication.
+   */
+getSellPrice(params: { currencyPair: string }): Promise<CBAppPriceResponse>
+⋮----
+/**
+   * Get Spot Price
+   *
+   * Get the current market price for bitcoin. This is usually somewhere in between the buy and sell price.
+   * This endpoint doesn't require authentication.
+   */
+getSpotPrice(params: {
+    currencyPair: string;
+    date?: string;
+  }): Promise<CBAppPriceResponse>
+⋮----
+/**
+   *
+   * DATA - Time Endpoints
+   *
+   */
+⋮----
+/**
+   * Get Current Time
+   *
+   * Get the API server time.
+   * This endpoint doesn't require authentication.
+   */
+getCurrentTime(): Promise<{
+    data: {
+      iso: string;
+      epoch: number;
+    };
+  }>
+
+================
+File: .gitignore
+================
+examples/futures-private-test.ts
+examples/spot-private-test.ts
+node_modules
+
+rest-spot-private-ts-test.ts
+
+localtest.sh
+testfile.ts
+dist
+cbtests.sh
+doc
+
+coverage
+ts-adv-trade-test-private.ts
+examples/ts-app-priv.ts
+examples/ts-commerce.ts
+ts-exchange-priv.ts
+testfile-cbexch.ts
+restClientRegex.ts
+privaterepotracker.txt
+examples/_TiagoTests
+examples/ignored/
+testfile.ts
+cbapidocs.txt
+repomix.sh
+tmp
 
 ================
 File: .nvmrc
@@ -16722,416 +17159,6 @@ export function safeTerminateWs(
   ws?: WebSocket | any,
   fallbackToClose?: boolean,
 ): boolean
-
-================
-File: src/lib/BaseWSClient.ts
-================
-import EventEmitter from 'events';
-import WebSocket from 'isomorphic-ws';
-⋮----
-import {
-  WebsocketClientOptions,
-  WSClientConfigurableOptions,
-} from '../types/websockets/client.js';
-import { WsOperation } from '../types/websockets/requests.js';
-import { WS_LOGGER_CATEGORY } from '../WebsocketClient.js';
-import { DefaultLogger } from './websocket/logger.js';
-import {
-  isMessageEvent,
-  MessageEventLike,
-  safeTerminateWs,
-  WsTopicRequest,
-  WsTopicRequestOrStringTopic,
-} from './websocket/websocket-util.js';
-import { WsStore } from './websocket/WsStore.js';
-import {
-  WSConnectedResult,
-  WsConnectionStateEnum,
-} from './websocket/WsStore.types.js';
-⋮----
-interface WSClientEventMap<WsKey extends string> {
-  /** Connection opened. If this connection was previously opened and reconnected, expect the reconnected event instead */
-  open: (evt: { wsKey: WsKey; event: any }) => void;
-  /** Reconnecting a dropped connection */
-  reconnect: (evt: { wsKey: WsKey; event: any }) => void;
-  /** Successfully reconnected a connection that dropped */
-  reconnected: (evt: { wsKey: WsKey; event: any }) => void;
-  /** Connection closed */
-  close: (evt: { wsKey: WsKey; event: any }) => void;
-  /** Received reply to websocket command (e.g. after subscribing to topics) */
-  response: (response: any & { wsKey: WsKey }) => void;
-  /** Received data for topic */
-  update: (response: any & { wsKey: WsKey }) => void;
-  /** Exception from ws client OR custom listeners (e.g. if you throw inside your event handler) */
-  exception: (response: any & { wsKey: WsKey }) => void;
-  error: (response: any & { wsKey: WsKey }) => void;
-  /** Confirmation that a connection successfully authenticated */
-  authenticated: (event: { wsKey: WsKey; event: any }) => void;
-}
-⋮----
-/** Connection opened. If this connection was previously opened and reconnected, expect the reconnected event instead */
-⋮----
-/** Reconnecting a dropped connection */
-⋮----
-/** Successfully reconnected a connection that dropped */
-⋮----
-/** Connection closed */
-⋮----
-/** Received reply to websocket command (e.g. after subscribing to topics) */
-⋮----
-/** Received data for topic */
-⋮----
-/** Exception from ws client OR custom listeners (e.g. if you throw inside your event handler) */
-⋮----
-/** Confirmation that a connection successfully authenticated */
-⋮----
-export interface EmittableEvent<TEvent = any> {
-  eventType:
-    | 'response'
-    | 'update'
-    | 'exception'
-    | 'authenticated'
-    | 'connectionReady'; // tied to "requireConnectionReadyConfirmation"
-  event: TEvent;
-}
-⋮----
-| 'connectionReady'; // tied to "requireConnectionReadyConfirmation"
-⋮----
-// Type safety for on and emit handlers: https://stackoverflow.com/a/61609010/880837
-export interface BaseWebsocketClient<TWSKey extends string> {
-  on<U extends keyof WSClientEventMap<TWSKey>>(
-    event: U,
-    listener: WSClientEventMap<TWSKey>[U],
-  ): this;
-
-  emit<U extends keyof WSClientEventMap<TWSKey>>(
-    event: U,
-    ...args: Parameters<WSClientEventMap<TWSKey>[U]>
-  ): boolean;
-}
-⋮----
-on<U extends keyof WSClientEventMap<TWSKey>>(
-    event: U,
-    listener: WSClientEventMap<TWSKey>[U],
-  ): this;
-⋮----
-emit<U extends keyof WSClientEventMap<TWSKey>>(
-    event: U,
-    ...args: Parameters<WSClientEventMap<TWSKey>[U]>
-  ): boolean;
-⋮----
-/**
- * Users can conveniently pass topics as strings or objects (object has topic name + optional params).
- *
- * This method normalises topics into objects (object has topic name + optional params).
- */
-function getNormalisedTopicRequests(
-  wsTopicRequests: WsTopicRequestOrStringTopic<string>[],
-): WsTopicRequest<string>[]
-⋮----
-// passed as string, convert to object
-⋮----
-// Match the string form even when an object omits its optional payload.
-⋮----
-type WSTopic = string;
-⋮----
-// eslint-disable-next-line @typescript-eslint/no-unsafe-declaration-merging
-export abstract class BaseWebsocketClient<
-TWSKey extends string,
-⋮----
-constructor(
-    options?: WSClientConfigurableOptions,
-    logger?: typeof DefaultLogger,
-  )
-⋮----
-// Requires a confirmation "response" from the ws connection before assuming it is ready
-⋮----
-// Automatically auth after opening a connection?
-⋮----
-// Automatically include auth/sign with every WS request
-⋮----
-// Automatically re-auth WS API, if we were auth'd before and get reconnected
-⋮----
-protected abstract sendPingEvent(wsKey: TWSKey, ws: WebSocket): void;
-⋮----
-protected abstract sendPongEvent(wsKey: TWSKey, ws: WebSocket): void;
-⋮----
-protected abstract isWsPong(data: any, wsKey: TWSKey): boolean;
-⋮----
-protected abstract isWsPing(data: any, wsKey: TWSKey): boolean;
-⋮----
-protected abstract getWsAuthRequestEvent(wsKey: TWSKey): Promise<object>;
-⋮----
-protected abstract isPrivateTopicRequest(
-    request: WsTopicRequest<WSTopic>,
-    wsKey: TWSKey,
-  ): boolean;
-⋮----
-/**
-   * Returns a list of string events that can be individually sent upstream to complete subscribing/unsubscribing/etc to these topics
-   */
-protected abstract getWsOperationEventsForTopics(
-    topics: WsTopicRequest<WSTopic>[],
-    wsKey: TWSKey,
-    operation: WsOperation,
-  ): Promise<string[]>;
-⋮----
-protected abstract getPrivateWSKeys(): TWSKey[];
-⋮----
-protected abstract getWsUrl(wsKey: TWSKey): Promise<string>;
-⋮----
-protected abstract getMaxTopicsPerSubscribeEvent(
-    wsKey: TWSKey,
-  ): number | null;
-⋮----
-/**
-   * Abstraction called to sort ws events into emittable event types (response to a request, data update, etc)
-   */
-protected abstract resolveEmittableEvents(
-    wsKey: TWSKey,
-    event: MessageEventLike,
-  ): EmittableEvent[];
-⋮----
-/**
-   * Request connection of all dependent (public & private) websockets, instead of waiting for automatic connection by library
-   */
-protected abstract connectAll(): Promise<(WSConnectedResult | undefined)[]>;
-⋮----
-protected isPrivateWsKey(wsKey: TWSKey): boolean
-⋮----
-/** Whether this connection needs a separate authentication exchange before subscribing. */
-protected authPrivateConnectionsOnConnect(wsKey: TWSKey): boolean
-⋮----
-/** Returns auto-incrementing request ID, used to track promise references for async requests */
-protected getNewRequestId(): string
-⋮----
-protected abstract sendWSAPIRequest(
-    wsKey: TWSKey,
-    channel: WSTopic,
-    params?: any,
-  ): Promise<unknown>;
-⋮----
-protected abstract sendWSAPIRequest(
-    wsKey: TWSKey,
-    channel: WSTopic,
-    params: any,
-  ): Promise<unknown>;
-⋮----
-/**
-   * Subscribe to one or more topics on a WS connection (identified by WS Key).
-   *
-   * - Topics are automatically cached
-   * - Connections are automatically opened, if not yet connected
-   * - Authentication is automatically handled
-   * - Topics are automatically resubscribed to, if something happens to the connection, unless you call unsubsribeTopicsForWsKey(topics, key).
-   *
-   * @param wsTopicRequests array of topics to subscribe to
-   * @param wsKey ws key referring to the ws connection these topics should be subscribed on
-   */
-public subscribeTopicsForWsKey(
-    wsTopicRequests: WsTopicRequestOrStringTopic<WSTopic>[],
-    wsKey: TWSKey,
-  )
-⋮----
-// Store topics, so future automation (post-auth, post-reconnect) has everything needed to resubscribe automatically
-⋮----
-// start connection process if it hasn't yet begun. Topics are automatically subscribed to on-connect
-⋮----
-// Subscribe should happen automatically once connected, nothing to do here after topics are added to wsStore.
-⋮----
-/**
-       * Are we in the process of connection? Nothing to send yet.
-       */
-⋮----
-// We're connected. Check if auth is needed and if already authenticated
-⋮----
-/**
-       * If not authenticated yet and auth is required, don't request topics yet.
-       *
-       * Auth should already automatically be in progress, so no action needed from here. Topics will automatically subscribe post-auth success.
-       */
-⋮----
-// Finally, request subscription to topics if the connection is healthy and ready
-⋮----
-protected unsubscribeTopicsForWsKey(
-    wsTopicRequests: WsTopicRequestOrStringTopic<string>[],
-    wsKey: TWSKey,
-  )
-⋮----
-// Remove topics before checking the connection, so reconnect cannot restore cancelled subscriptions.
-⋮----
-// If not connected, don't need to do anything.
-// Removing the topic from the store is enough to stop it from being resubscribed to on reconnect.
-⋮----
-// We're connected. Check if auth is needed and if already authenticated
-⋮----
-/**
-       * If not authenticated yet and auth is required, don't need to do anything.
-       * We don't subscribe to topics until auth is complete anyway.
-       */
-⋮----
-// Finally, request subscription to topics if the connection is healthy and ready
-⋮----
-/**
-   * Splits topic requests into two groups, public & private topic requests
-   */
-private sortTopicRequestsIntoPublicPrivate(
-    wsTopicRequests: WsTopicRequest<string>[],
-    wsKey: TWSKey,
-  ): {
-    publicReqs: WsTopicRequest<string>[];
-    privateReqs: WsTopicRequest<string>[];
-  }
-⋮----
-/** Get the WsStore that tracks websockets & topics */
-public getWsStore(): WsStore<TWSKey, WsTopicRequest<string>>
-⋮----
-public close(wsKey: TWSKey, force?: boolean)
-⋮----
-public closeAll(force?: boolean)
-⋮----
-public isConnected(wsKey: TWSKey): boolean
-⋮----
-/**
-   * Request connection to a specific websocket, instead of waiting for automatic connection.
-   */
-public async connect(wsKey: TWSKey): Promise<WSConnectedResult | undefined>
-⋮----
-// Important: don't check for RECONNECTING here, or this clashes with reconnectWithDelay()!
-⋮----
-private connectToWsUrl(url: string, wsKey: TWSKey): WebSocket
-⋮----
-private parseWsError(context: string, error: any, wsKey: TWSKey)
-⋮----
-/** Get a signature, build the auth request and send it */
-protected async sendAuthRequest(wsKey: TWSKey): Promise<unknown>
-⋮----
-// Create before signing, so concurrent callers await the same exchange.
-⋮----
-// Automatic auth is also used without a promise consumer.
-⋮----
-// Signing is asynchronous. Never send an old connection's auth on a new socket.
-⋮----
-private reconnectWithDelay(wsKey: TWSKey, connectionDelayMs: number)
-⋮----
-private ping(wsKey: TWSKey)
-⋮----
-protected clearTimers(wsKey: TWSKey)
-⋮----
-// Send a ping at intervals
-private clearPingTimer(wsKey: TWSKey)
-⋮----
-// Expect a pong within a time limit
-private clearPongTimer(wsKey: TWSKey)
-⋮----
-// this.logger.trace(`Cleared pong timeout for "${wsKey}"`);
-⋮----
-// this.logger.trace(`No active pong timer for "${wsKey}"`);
-⋮----
-/**
-   * Simply builds and sends subscribe events for a list of topics for a ws key
-   *
-   * @private Use the `subscribe(topics)` or `subscribeTopicsForWsKey(topics, wsKey)` method to subscribe to topics. Send WS message to subscribe to topics.
-   */
-private async requestSubscribeTopics(
-    wsKey: TWSKey,
-    topics: WsTopicRequest<string>[],
-  )
-⋮----
-// Automatically splits requests into smaller batches, if needed
-⋮----
-// `Subscribing to ${topics.length} "${wsKey}" topics in ${subscribeWsMessages.length} batches.`, // Events: "${JSON.stringify(topics)}"
-⋮----
-/**
-   * Simply builds and sends unsubscribe events for a list of topics for a ws key
-   *
-   * @private Use the `unsubscribe(topics)` method to unsubscribe from topics. Send WS message to unsubscribe from topics.
-   */
-private async requestUnsubscribeTopics(
-    wsKey: TWSKey,
-    wsTopicRequests: WsTopicRequest<string>[],
-  )
-⋮----
-/**
-   * Try sending a string event on a WS connection (identified by the WS Key)
-   */
-public tryWsSend(wsKey: TWSKey, wsMessage: string, throwExceptions = false)
-⋮----
-private async onWsOpen(event: any, wsKey: TWSKey)
-⋮----
-private onWsPing(_event: any, wsKey: TWSKey, ws: WebSocket, source: string)
-⋮----
-private onWsPong(_event: any, wsKey: TWSKey, source: string)
-⋮----
-/**
-   * Called automatically once a connection is ready.
-   * - Some exchanges are ready immediately after the connections open.
-   * - Some exchanges send an event to confirm the connection is ready for us.
-   *
-   * This method is called to act when the connection is ready. Use `requireConnectionReadyConfirmation` to control how this is called.
-   */
-private async onWsReadyForEvents(wsKey: TWSKey)
-⋮----
-// Resolve & cleanup deferred "connection attempt in progress" promise
-⋮----
-// Remove before resolving, in case there's more requests queued
-⋮----
-// Some websockets require an auth packet to be sent after opening the connection
-⋮----
-// Errors are surfaced by the auth parser or sender; automatic connections
-// have no caller to consume a rejected auth promise.
-⋮----
-// Reconnect to topics known before it connected
-⋮----
-// Request sub to public topics, if any
-⋮----
-// Request sub to private topics, if auth on connect isn't needed
-⋮----
-/**
-   * Handle subscription to private topics _after_ authentication successfully completes asynchronously.
-   *
-   * Only used for exchanges that require auth before sending private topic subscription requests
-   */
-private onWsAuthenticated(
-    wsKey: TWSKey,
-    event: { isWSAPI?: boolean; WSAPIAuthChannel?: string },
-  )
-⋮----
-private onWsMessage(event: unknown, wsKey: TWSKey, ws: WebSocket)
-⋮----
-// any message can clear the pong timer - wouldn't get a message if the ws wasn't working
-⋮----
-// console.log(`raw event: `, { data, dataType, emittableEvents });
-⋮----
-protected onWsClose(event: unknown, wsKey: TWSKey)
-⋮----
-// clean up any pending promises for this connection
-⋮----
-// clean up any pending promises for this connection
-⋮----
-// This was an intentional close, delete all state for this connection, as if it never existed:
-⋮----
-private getWs(wsKey: TWSKey)
-⋮----
-private setWsState(wsKey: TWSKey, state: WsConnectionStateEnum)
-⋮----
-/**
-   * Promise-driven method to assert that a ws has successfully connected (will await until connection is open)
-   */
-protected async assertIsConnected(wsKey: TWSKey): Promise<unknown>
-⋮----
-// Already in progress? Await shared promise and retry
-⋮----
-// Start connection, it should automatically store/return a promise.
-⋮----
-/**
-   * Wait for the shared authentication exchange, starting it only when needed.
-   * Explicit auth calls can force renewal; an in-progress exchange is still shared.
-   */
-public async assertIsAuthenticated(
-    wsKey: TWSKey,
-    forceReauth = false,
-  ): Promise<unknown>
 
 ================
 File: src/types/websockets/advanced-trade-global.ts
@@ -17862,289 +17889,6 @@ export type WsPrimeAuthenticatedRequestOperation<
   signature: string;
   timestamp: string;
 };
-
-================
-File: .gitignore
-================
-examples/futures-private-test.ts
-examples/spot-private-test.ts
-node_modules
-
-rest-spot-private-ts-test.ts
-
-localtest.sh
-testfile.ts
-dist
-cbtests.sh
-doc
-
-coverage
-ts-adv-trade-test-private.ts
-examples/ts-app-priv.ts
-examples/ts-commerce.ts
-ts-exchange-priv.ts
-testfile-cbexch.ts
-restClientRegex.ts
-privaterepotracker.txt
-examples/_TiagoTests
-examples/ignored/
-testfile.ts
-cbapidocs.txt
-repomix.sh
-tmp
-
-================
-File: src/lib/requestUtils.ts
-================
-import { CustomOrderIdProperty } from '../types/shared.types.js';
-⋮----
-/**
- * Used to switch how authentication/requests work under the hood
- */
-⋮----
-/** Coinbase Advanced Trade API */
-⋮----
-/**
-   * Coinbase Advanced Trade global derivatives on Advanced Trade:
-   * https://docs.cdp.coinbase.com/coinbase-app/advanced-trade-apis/guides/derivatives/overview
-   *
-   * Technical migration guide regarding Coinbase's new Deribit-powered gateway running on the Starbase platform:
-   * https://docs.cdp.coinbase.com/coinbase-app/advanced-trade-apis/guides/derivatives/technical
-   */
-⋮----
-/** Coinbase App API */
-⋮----
-/** Coinbase Exchange API */
-⋮----
-/** Coinbase Prime API */
-⋮----
-/** Coinbase International API */
-⋮----
-/** Coinbase Commerce API */
-⋮----
-export type RestClientType =
-  (typeof REST_CLIENT_TYPE_ENUM)[keyof typeof REST_CLIENT_TYPE_ENUM];
-⋮----
-// Global Derivatives JSON-RPC gateway. Methods are POST /api/v2.
-// https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/introduction
-⋮----
-// Static Advanced Trade sandbox (mocked accounts/orders). No matching engine / WebSocket sandbox.
-// https://docs.cdp.coinbase.com/coinbase-app/advanced-trade-apis/sandbox
-⋮----
-export interface RestClientOptions {
-  /**
-   * Your API key name.
-   *
-   * - For the Advanced Trade or App APIs, this is your API Key Name.
-   */
-  apiKey?: string;
-
-  /**
-   * Your API key secret.
-   *
-   * - For the Advanced Trade or App APIs, this is your API private key (including the -----BEGIN EC PRIVATE KEY-----\n etc).
-   */
-  apiSecret?: string;
-
-  /**
-   * Your API passphrase (NOT your account password). Only used for the API groups that use an API passphrase:
-   * - Coinbase Exchange API
-   * - Coinbase International API
-   * - Coinbase Prime API
-   */
-  apiPassphrase?: string;
-
-  /**
-   * For the Advanced Trade or App APIs, instead of passing the key name and
-   * private key, you can also parse the exported "cdp_api_key.json" into an object and pass it here.
-   *
-   * It will automatically get parsed into the apiKey & apiSecret configuration parameters.
-   */
-  cdpApiKey?: {
-    name: string;
-    privateKey: string;
-  };
-
-  /**
-   * https://docs.cdp.coinbase.com/coinbase-app/docs/localization
-   *
-   * The Coinbase App API supports localization for error messages and other strings.
-   * Localization is defined in each request with Accept-Language header.
-   *
-   * Accepted values are currently as below. Note: this may not work for all coinbase product groups.
-   */
-  localisation?:
-    | 'de'
-    | 'en'
-    | 'es'
-    | 'es-mx'
-    | 'fr'
-    | 'id'
-    | 'it'
-    | 'nl'
-    | 'pt'
-    | 'pt-br';
-
-  /**
-   * Connect to the sandbox for supported products
-   *
-   * - Coinbase Advanced Trade: static REST sandbox (mocked accounts/orders, no matching engine):
-   *   https://docs.cdp.coinbase.com/coinbase-app/advanced-trade-apis/sandbox
-   * - Coinbase Exchange: https://docs.cdp.coinbase.com/exchange/docs/sandbox
-   * - Coinbase International: https://docs.cdp.coinbase.com/intx/docs/sandbox
-   *
-   * - Coinbase App: No sandbox available.
-   * - Coinbase Prime: No sandbox available.
-   * - Coinbase Commerce: No sandbox available.
-   */
-  useSandbox?: boolean;
-
-  /**
-   * Enable keep alive for REST API requests (via axios).
-   * See: https://github.com/tiagosiebler/bybit-api/issues/368
-   */
-  keepAlive?: boolean;
-
-  /**
-   * When using HTTP KeepAlive, how often to send TCP KeepAlive packets over sockets being kept alive. Default = 1000.
-   * Only relevant if keepAlive is set to true.
-   * Default: 1000 (defaults comes from https agent)
-   */
-  keepAliveMsecs?: number;
-
-  /**
-   * For JWT auth (adv trade & app API), seconds until jwt expires. Defaults to 120 seconds.
-   */
-  jwtExpiresSeconds?: number;
-
-  /** Default: false. If true, we'll throw errors if any params are undefined */
-  strictParamValidation?: boolean;
-
-  /**
-   * Optionally override API protocol + domain
-   * e.g baseUrl: 'https://api.differentUrl.com'
-   **/
-  baseUrl?: string;
-
-  /** Default: true. whether to try and post-process request exceptions (and throw them). */
-  parseExceptions?: boolean;
-}
-⋮----
-/**
-   * Your API key name.
-   *
-   * - For the Advanced Trade or App APIs, this is your API Key Name.
-   */
-⋮----
-/**
-   * Your API key secret.
-   *
-   * - For the Advanced Trade or App APIs, this is your API private key (including the -----BEGIN EC PRIVATE KEY-----\n etc).
-   */
-⋮----
-/**
-   * Your API passphrase (NOT your account password). Only used for the API groups that use an API passphrase:
-   * - Coinbase Exchange API
-   * - Coinbase International API
-   * - Coinbase Prime API
-   */
-⋮----
-/**
-   * For the Advanced Trade or App APIs, instead of passing the key name and
-   * private key, you can also parse the exported "cdp_api_key.json" into an object and pass it here.
-   *
-   * It will automatically get parsed into the apiKey & apiSecret configuration parameters.
-   */
-⋮----
-/**
-   * https://docs.cdp.coinbase.com/coinbase-app/docs/localization
-   *
-   * The Coinbase App API supports localization for error messages and other strings.
-   * Localization is defined in each request with Accept-Language header.
-   *
-   * Accepted values are currently as below. Note: this may not work for all coinbase product groups.
-   */
-⋮----
-/**
-   * Connect to the sandbox for supported products
-   *
-   * - Coinbase Advanced Trade: static REST sandbox (mocked accounts/orders, no matching engine):
-   *   https://docs.cdp.coinbase.com/coinbase-app/advanced-trade-apis/sandbox
-   * - Coinbase Exchange: https://docs.cdp.coinbase.com/exchange/docs/sandbox
-   * - Coinbase International: https://docs.cdp.coinbase.com/intx/docs/sandbox
-   *
-   * - Coinbase App: No sandbox available.
-   * - Coinbase Prime: No sandbox available.
-   * - Coinbase Commerce: No sandbox available.
-   */
-⋮----
-/**
-   * Enable keep alive for REST API requests (via axios).
-   * See: https://github.com/tiagosiebler/bybit-api/issues/368
-   */
-⋮----
-/**
-   * When using HTTP KeepAlive, how often to send TCP KeepAlive packets over sockets being kept alive. Default = 1000.
-   * Only relevant if keepAlive is set to true.
-   * Default: 1000 (defaults comes from https agent)
-   */
-⋮----
-/**
-   * For JWT auth (adv trade & app API), seconds until jwt expires. Defaults to 120 seconds.
-   */
-⋮----
-/** Default: false. If true, we'll throw errors if any params are undefined */
-⋮----
-/**
-   * Optionally override API protocol + domain
-   * e.g baseUrl: 'https://api.differentUrl.com'
-   **/
-⋮----
-/** Default: true. whether to try and post-process request exceptions (and throw them). */
-⋮----
-export function serializeParams<T extends Record<string, any> | undefined = {}>(
-  params: T,
-  strict_validation: boolean | undefined,
-  encodeValues: boolean,
-  prefixWith: string,
-  explodeArrayParameters: boolean,
-): string
-⋮----
-/**
-     * Coinbase expected array parameters to be sent individually in GET requests, e.g:
-     * ?order_side=SELL&order_status=OPEN&product_ids=BTC-USDC&product_ids=ETH-USDC
-     *
-     * This handles that repetition instead of sending arrays as-is
-     */
-⋮----
-// Only prefix if there's a value...
-⋮----
-export function logInvalidOrderId(
-  orderIdProperty: CustomOrderIdProperty,
-  expectedOrderIdPrefix: string,
-  params: unknown,
-)
-⋮----
-export function getRestBaseUrl(
-  restClientOptions: RestClientOptions,
-  restClientType: RestClientType,
-): string
-⋮----
-/**
- * Extract and separate request parameters in query string from the rest of the endpoint, to prevent sign issues.
- *
- * @param url endpoint containing params in query string; "/v2/accounts/123123213?someParam=xyz"
- * @returns
- */
-export function getParamsFromURL(url: string): {
-  endpoint: string;
-  params: any;
-}
-
-================
-File: src/index.ts
-================
-
 
 ================
 File: src/WebsocketClient.ts
@@ -18992,6 +18736,184 @@ export interface GetPrimePortfolioDerivativePositionsRequest {
 export interface GetPrimePortfolioDerivativesCurrencySummaryRequest {
   portfolio_id: string;
 }
+
+================
+File: src/types/websockets/client.ts
+================
+import type { ClientRequestArgs } from 'http';
+import WebSocket from 'isomorphic-ws';
+⋮----
+/** General configuration for the WebsocketClient */
+export interface WSClientConfigurableOptions {
+  /**
+   * Your API key name.
+   *
+   * - For the Advanced Trade or App APIs, this is your API Key Name.
+   */
+  apiKey?: string;
+
+  /**
+   * Your API key secret.
+   *
+   * - For the Advanced Trade or App APIs, this is your API private key (including the -----BEGIN EC PRIVATE KEY-----\n etc).
+   */
+  apiSecret?: string;
+
+  /**
+   * Your API passphrase (NOT your account password). Only used for the API groups that use an API passphrase:
+   * - Coinbase Exchange API
+   * - Coinbase International API
+   * - Coinbase Prime API
+   */
+  apiPassphrase?: string;
+
+  /**
+   * For JWT auth (adv trade & app API), seconds until jwt expires. Defaults to 120 seconds.
+   */
+  jwtExpiresSeconds?: number;
+
+  /** How often to check if the connection is alive */
+  pingInterval?: number;
+
+  /** How long to wait for a pong (heartbeat reply) before assuming the connection is dead */
+  pongTimeout?: number;
+
+  /** Delay in milliseconds before respawning the connection */
+  reconnectTimeout?: number;
+
+  wsUrl?: string;
+
+  wsOptions?: {
+    protocols?: string[];
+    agent?: any;
+  } & (
+    | Omit<Partial<WebSocket.ClientOptions>, 'agent'>
+    | Omit<Partial<ClientRequestArgs>, 'agent'>
+  );
+
+  /**
+   * Connect to the sandbox for supported products
+   *
+   * - Coinbase Exchange: https://docs.cdp.coinbase.com/exchange/docs/sandbox
+   * - Coinbase International: https://docs.cdp.coinbase.com/intx/docs/sandbox
+   *
+   * - Coinbase Advanced Trade: No WebSocket sandbox (REST static sandbox only via RestClientOptions.useSandbox).
+   * - Coinbase App: No sandbox available.
+   * - Coinbase Prime: No sandbox available.
+   */
+  useSandbox?: boolean;
+
+  /**
+   * Allows you to provide a custom "signMessage" function, e.g. to use node's much faster createHmac method
+   *
+   * Used for Exchange, International and Prime HMAC signatures. Receives the prehash
+   * message and original API secret, and must return a base64-encoded signature.
+   * Does not apply to JWT authentication.
+   *
+   * Look in the examples folder for a demonstration on using node's createHmac instead.
+   */
+  customSignMessageFn?: (message: string, secret: string) => Promise<string>;
+
+  /**
+   * If you authenticated the WS API before, automatically try to re-authenticate the WS API if you're disconnected/reconnected for any reason.
+   */
+  reauthWSAPIOnReconnect?: boolean;
+
+  /**
+   * Time in milliseconds to wait for a Global WS API reply after sending. Default: 10000.
+   * Connection/authentication use their own lifecycle handling.
+   */
+  wsAPITimeout?: number;
+}
+⋮----
+/**
+   * Your API key name.
+   *
+   * - For the Advanced Trade or App APIs, this is your API Key Name.
+   */
+⋮----
+/**
+   * Your API key secret.
+   *
+   * - For the Advanced Trade or App APIs, this is your API private key (including the -----BEGIN EC PRIVATE KEY-----\n etc).
+   */
+⋮----
+/**
+   * Your API passphrase (NOT your account password). Only used for the API groups that use an API passphrase:
+   * - Coinbase Exchange API
+   * - Coinbase International API
+   * - Coinbase Prime API
+   */
+⋮----
+/**
+   * For JWT auth (adv trade & app API), seconds until jwt expires. Defaults to 120 seconds.
+   */
+⋮----
+/** How often to check if the connection is alive */
+⋮----
+/** How long to wait for a pong (heartbeat reply) before assuming the connection is dead */
+⋮----
+/** Delay in milliseconds before respawning the connection */
+⋮----
+/**
+   * Connect to the sandbox for supported products
+   *
+   * - Coinbase Exchange: https://docs.cdp.coinbase.com/exchange/docs/sandbox
+   * - Coinbase International: https://docs.cdp.coinbase.com/intx/docs/sandbox
+   *
+   * - Coinbase Advanced Trade: No WebSocket sandbox (REST static sandbox only via RestClientOptions.useSandbox).
+   * - Coinbase App: No sandbox available.
+   * - Coinbase Prime: No sandbox available.
+   */
+⋮----
+/**
+   * Allows you to provide a custom "signMessage" function, e.g. to use node's much faster createHmac method
+   *
+   * Used for Exchange, International and Prime HMAC signatures. Receives the prehash
+   * message and original API secret, and must return a base64-encoded signature.
+   * Does not apply to JWT authentication.
+   *
+   * Look in the examples folder for a demonstration on using node's createHmac instead.
+   */
+⋮----
+/**
+   * If you authenticated the WS API before, automatically try to re-authenticate the WS API if you're disconnected/reconnected for any reason.
+   */
+⋮----
+/**
+   * Time in milliseconds to wait for a Global WS API reply after sending. Default: 10000.
+   * Connection/authentication use their own lifecycle handling.
+   */
+⋮----
+/**
+ * WS configuration that's always defined, regardless of user configuration
+ * (usually comes from defaults if there's no user-provided values)
+ */
+export interface WebsocketClientOptions extends WSClientConfigurableOptions {
+  pingInterval: number;
+  pongTimeout: number;
+  reconnectTimeout: number;
+  useSandbox: boolean;
+  recvWindow: number;
+  /**
+   * If true, require a "receipt" that the connection is ready for use (e.g. a specific event type)
+   */
+  requireConnectionReadyConfirmation: boolean;
+  authPrivateConnectionsOnConnect: boolean;
+  authPrivateRequests: boolean;
+  reauthWSAPIOnReconnect: boolean;
+}
+⋮----
+/**
+   * If true, require a "receipt" that the connection is ready for use (e.g. a specific event type)
+   */
+⋮----
+export type WsMarket =
+  | 'advancedTrade'
+  | 'advancedTradeGlobal'
+  | 'exchange'
+  | 'international'
+  | 'prime';
 
 ================
 File: src/CBAdvancedTradeGlobalClient.ts
@@ -21465,6 +21387,352 @@ getWalletDepositInstructions(
   ): Promise<any>
 
 ================
+File: src/lib/requestUtils.ts
+================
+import { CustomOrderIdProperty } from '../types/shared.types.js';
+⋮----
+/**
+ * Used to switch how authentication/requests work under the hood
+ */
+⋮----
+/** Coinbase Advanced Trade API */
+⋮----
+/**
+   * Coinbase Advanced Trade global derivatives on Advanced Trade:
+   * https://docs.cdp.coinbase.com/coinbase-app/advanced-trade-apis/guides/derivatives/overview
+   *
+   * Technical migration guide regarding Coinbase's new Deribit-powered gateway running on the Starbase platform:
+   * https://docs.cdp.coinbase.com/coinbase-app/advanced-trade-apis/guides/derivatives/technical
+   */
+⋮----
+/** Coinbase App API */
+⋮----
+/** Coinbase Exchange API */
+⋮----
+/** Coinbase Prime API */
+⋮----
+/** Coinbase International API */
+⋮----
+/** Coinbase Commerce API */
+⋮----
+export type RestClientType =
+  (typeof REST_CLIENT_TYPE_ENUM)[keyof typeof REST_CLIENT_TYPE_ENUM];
+⋮----
+// Global Derivatives JSON-RPC gateway. Methods are POST /api/v2.
+// https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/introduction
+⋮----
+// Static Advanced Trade sandbox (mocked accounts/orders). No matching engine / WebSocket sandbox.
+// https://docs.cdp.coinbase.com/coinbase-app/advanced-trade-apis/sandbox
+⋮----
+export interface CustomFetchRequestInit {
+  method: string;
+  headers: Record<string, string>;
+  body?: string;
+  signal?: AbortSignal;
+}
+⋮----
+export interface CustomFetchResponse {
+  status: number;
+  statusText: string;
+  headers: { forEach(callback: (value: string, key: string) => void): void };
+  text(): Promise<string>;
+}
+⋮----
+headers:
+text(): Promise<string>;
+⋮----
+export type CustomFetch = (
+  url: string,
+  init: CustomFetchRequestInit,
+) => Promise<CustomFetchResponse>;
+⋮----
+// --- BEGIN shared customFetchFn transport ---
+/**
+ * Shared custom fetch transport skeleton. Keep this block identical across Siebly SDKs so a fix can be copied everywhere.
+ *
+ * Requires `CustomFetchRequestInit` and `CustomFetchResponse` in scope.
+ * URL building, content-type defaults and non-2xx handling stay in each SDK.
+ */
+⋮----
+/**
+ * Reject binary, multipart and stream values, including nested values.
+ * Call it on the original params before signing, and again on the final body.
+ */
+export function assertCustomFetchFnParamsSupported(
+  value: unknown,
+  seen = new WeakSet<object>(),
+): void
+⋮----
+export interface CustomFetchFnRequest {
+  /** Final request URL, including any query string. */
+  url: string;
+  method?: string;
+  headers?: object | null;
+  data?: unknown;
+  timeout?: number;
+}
+⋮----
+/** Final request URL, including any query string. */
+⋮----
+export interface CustomFetchFnResult {
+  data: any;
+  status: number;
+  statusText: string;
+  headers: Record<string, string>;
+}
+⋮----
+/**
+ * Send one request through a fetch-compatible function and return an axios-like response.
+ * Errors thrown by fetchFn are not caught. Non-2xx responses are returned, not thrown.
+ */
+export async function sendCustomFetchFn(
+  fetchFn: (
+    url: string,
+    init: CustomFetchRequestInit,
+  ) => Promise<CustomFetchResponse>,
+  request: CustomFetchFnRequest,
+): Promise<CustomFetchFnResult>
+⋮----
+// Keep non-JSON bodies as text, as axios does.
+⋮----
+// --- END shared customFetchFn transport ---
+⋮----
+export interface RestClientOptions {
+  /**
+   * Your API key name.
+   *
+   * - For the Advanced Trade or App APIs, this is your API Key Name.
+   */
+  apiKey?: string;
+
+  /**
+   * Your API key secret.
+   *
+   * - For the Advanced Trade or App APIs, this is your API private key (including the -----BEGIN EC PRIVATE KEY-----\n etc).
+   */
+  apiSecret?: string;
+
+  /**
+   * Your API passphrase (NOT your account password). Only used for the API groups that use an API passphrase:
+   * - Coinbase Exchange API
+   * - Coinbase International API
+   * - Coinbase Prime API
+   */
+  apiPassphrase?: string;
+
+  /**
+   * For the Advanced Trade or App APIs, instead of passing the key name and
+   * private key, you can also parse the exported "cdp_api_key.json" into an object and pass it here.
+   *
+   * It will automatically get parsed into the apiKey & apiSecret configuration parameters.
+   */
+  cdpApiKey?: {
+    name: string;
+    privateKey: string;
+  };
+
+  /**
+   * https://docs.cdp.coinbase.com/coinbase-app/docs/localization
+   *
+   * The Coinbase App API supports localization for error messages and other strings.
+   * Localization is defined in each request with Accept-Language header.
+   *
+   * Accepted values are currently as below. Note: this may not work for all coinbase product groups.
+   */
+  localisation?:
+    | 'de'
+    | 'en'
+    | 'es'
+    | 'es-mx'
+    | 'fr'
+    | 'id'
+    | 'it'
+    | 'nl'
+    | 'pt'
+    | 'pt-br';
+
+  /**
+   * Connect to the sandbox for supported products
+   *
+   * - Coinbase Advanced Trade: static REST sandbox (mocked accounts/orders, no matching engine):
+   *   https://docs.cdp.coinbase.com/coinbase-app/advanced-trade-apis/sandbox
+   * - Coinbase Exchange: https://docs.cdp.coinbase.com/exchange/docs/sandbox
+   * - Coinbase International: https://docs.cdp.coinbase.com/intx/docs/sandbox
+   *
+   * - Coinbase App: No sandbox available.
+   * - Coinbase Prime: No sandbox available.
+   * - Coinbase Commerce: No sandbox available.
+   */
+  useSandbox?: boolean;
+
+  /**
+   * Enable keep alive for REST API requests (via axios).
+   * See: https://github.com/tiagosiebler/bybit-api/issues/368
+   */
+  keepAlive?: boolean;
+
+  /**
+   * When using HTTP KeepAlive, how often to send TCP KeepAlive packets over sockets being kept alive. Default = 1000.
+   * Only relevant if keepAlive is set to true.
+   * Default: 1000 (defaults comes from https agent)
+   */
+  keepAliveMsecs?: number;
+
+  /**
+   * For JWT auth (adv trade & app API), seconds until jwt expires. Defaults to 120 seconds.
+   */
+  jwtExpiresSeconds?: number;
+
+  /** Default: false. If true, we'll throw errors if any params are undefined */
+  strictParamValidation?: boolean;
+
+  /**
+   * Optionally override API protocol + domain
+   * e.g baseUrl: 'https://api.differentUrl.com'
+   **/
+  baseUrl?: string;
+
+  /** Default: true. whether to try and post-process request exceptions (and throw them). */
+  parseExceptions?: boolean;
+
+  /**
+   * Optional. When `customFetchFn` is set, REST requests are sent with this fetch-compatible function instead of axios.
+   * Pass `fetch` (the runtime's native fetch) or your own wrapper (e.g. env.fetch on Cloudflare Workers,
+   * a fetcher that adds an AbortSignal or `cache: 'no-store'`). Default: unset (axios).
+   * Axios-only settings (the axios requestOptions/second constructor arg, adapters, agents, interceptors) are not applied in this mode,
+   * except `timeout`, which becomes an AbortSignal when the runtime supports AbortSignal.timeout().
+   */
+  customFetchFn?: (
+    url: string,
+    init: CustomFetchRequestInit,
+  ) => Promise<CustomFetchResponse>;
+}
+⋮----
+/**
+   * Your API key name.
+   *
+   * - For the Advanced Trade or App APIs, this is your API Key Name.
+   */
+⋮----
+/**
+   * Your API key secret.
+   *
+   * - For the Advanced Trade or App APIs, this is your API private key (including the -----BEGIN EC PRIVATE KEY-----\n etc).
+   */
+⋮----
+/**
+   * Your API passphrase (NOT your account password). Only used for the API groups that use an API passphrase:
+   * - Coinbase Exchange API
+   * - Coinbase International API
+   * - Coinbase Prime API
+   */
+⋮----
+/**
+   * For the Advanced Trade or App APIs, instead of passing the key name and
+   * private key, you can also parse the exported "cdp_api_key.json" into an object and pass it here.
+   *
+   * It will automatically get parsed into the apiKey & apiSecret configuration parameters.
+   */
+⋮----
+/**
+   * https://docs.cdp.coinbase.com/coinbase-app/docs/localization
+   *
+   * The Coinbase App API supports localization for error messages and other strings.
+   * Localization is defined in each request with Accept-Language header.
+   *
+   * Accepted values are currently as below. Note: this may not work for all coinbase product groups.
+   */
+⋮----
+/**
+   * Connect to the sandbox for supported products
+   *
+   * - Coinbase Advanced Trade: static REST sandbox (mocked accounts/orders, no matching engine):
+   *   https://docs.cdp.coinbase.com/coinbase-app/advanced-trade-apis/sandbox
+   * - Coinbase Exchange: https://docs.cdp.coinbase.com/exchange/docs/sandbox
+   * - Coinbase International: https://docs.cdp.coinbase.com/intx/docs/sandbox
+   *
+   * - Coinbase App: No sandbox available.
+   * - Coinbase Prime: No sandbox available.
+   * - Coinbase Commerce: No sandbox available.
+   */
+⋮----
+/**
+   * Enable keep alive for REST API requests (via axios).
+   * See: https://github.com/tiagosiebler/bybit-api/issues/368
+   */
+⋮----
+/**
+   * When using HTTP KeepAlive, how often to send TCP KeepAlive packets over sockets being kept alive. Default = 1000.
+   * Only relevant if keepAlive is set to true.
+   * Default: 1000 (defaults comes from https agent)
+   */
+⋮----
+/**
+   * For JWT auth (adv trade & app API), seconds until jwt expires. Defaults to 120 seconds.
+   */
+⋮----
+/** Default: false. If true, we'll throw errors if any params are undefined */
+⋮----
+/**
+   * Optionally override API protocol + domain
+   * e.g baseUrl: 'https://api.differentUrl.com'
+   **/
+⋮----
+/** Default: true. whether to try and post-process request exceptions (and throw them). */
+⋮----
+/**
+   * Optional. When `customFetchFn` is set, REST requests are sent with this fetch-compatible function instead of axios.
+   * Pass `fetch` (the runtime's native fetch) or your own wrapper (e.g. env.fetch on Cloudflare Workers,
+   * a fetcher that adds an AbortSignal or `cache: 'no-store'`). Default: unset (axios).
+   * Axios-only settings (the axios requestOptions/second constructor arg, adapters, agents, interceptors) are not applied in this mode,
+   * except `timeout`, which becomes an AbortSignal when the runtime supports AbortSignal.timeout().
+   */
+⋮----
+export function serializeParams<T extends Record<string, any> | undefined = {}>(
+  params: T,
+  strict_validation: boolean | undefined,
+  encodeValues: boolean,
+  prefixWith: string,
+  explodeArrayParameters: boolean,
+): string
+⋮----
+/**
+     * Coinbase expected array parameters to be sent individually in GET requests, e.g:
+     * ?order_side=SELL&order_status=OPEN&product_ids=BTC-USDC&product_ids=ETH-USDC
+     *
+     * This handles that repetition instead of sending arrays as-is
+     */
+⋮----
+// Only prefix if there's a value...
+⋮----
+export function logInvalidOrderId(
+  orderIdProperty: CustomOrderIdProperty,
+  expectedOrderIdPrefix: string,
+  params: unknown,
+)
+⋮----
+export function getRestBaseUrl(
+  restClientOptions: RestClientOptions,
+  restClientType: RestClientType,
+): string
+⋮----
+/**
+ * Extract and separate request parameters in query string from the rest of the endpoint, to prevent sign issues.
+ *
+ * @param url endpoint containing params in query string; "/v2/accounts/123123213?someParam=xyz"
+ * @returns
+ */
+export function getParamsFromURL(url: string): {
+  endpoint: string;
+  params: any;
+}
+
+================
+File: src/index.ts
+================
+
+
+================
 File: docs/COINBASE_SDK_QUICKSTART_GUIDE.md
 ================
 <!-- siebly:metadata
@@ -23092,7 +23360,12 @@ API key authentication is for server-side access to an account you control. Use 
 ================
 File: src/lib/BaseRestClient.ts
 ================
-import axios, { AxiosRequestConfig, AxiosResponse, Method } from 'axios';
+import axios, {
+  AxiosHeaders,
+  AxiosRequestConfig,
+  AxiosResponse,
+  Method,
+} from 'axios';
 // NOTE: https.Agent is Node.js-only and not available in browser environments
 // Browser builds (via webpack) exclude this module - see webpack.config.js fallback settings
 import https from 'https';
@@ -23118,11 +23391,13 @@ import { signJWT } from './jwtNode.js';
 import { neverGuard } from './misc-util.js';
 import {
   APIIDPrefix,
+  assertCustomFetchFnParamsSupported,
   getRestBaseUrl,
   logInvalidOrderId,
   REST_CLIENT_TYPE_ENUM,
   RestClientOptions,
   RestClientType,
+  sendCustomFetchFn,
   serializeParams,
 } from './requestUtils.js';
 import { signMessage } from './webCryptoAPI.js';
@@ -23243,8 +23518,10 @@ private async _call(
 ⋮----
 // Dispatch request
 ⋮----
+// Fetch/network errors must reach the caller unchanged.
+⋮----
 /** Validate the response and extract the payload for this product group. */
-private parseResponse(response: AxiosResponse): any
+private parseResponse(response: Pick<AxiosResponse, 'status' | 'data'>): any
 ⋮----
 // Throw if API returns an error (e.g. insufficient balance).
 ⋮----
@@ -23287,6 +23564,8 @@ parseException(
 ⋮----
 // Something happened in setting up the request that triggered an error
 ⋮----
+// Exchange results and other non-axios values must pass through unchanged.
+⋮----
 // request made but no response received
 ⋮----
 // The request was made and the server responded with a status code
@@ -23295,6 +23574,10 @@ parseException(
 // console.error('err: ', response?.data);
 ⋮----
 // Prevent credentials from leaking into error messages
+⋮----
+private getDiagnosticRequestOptions()
+⋮----
+// Exclude credentials, signers, URLs, headers, and unknown options.
 ⋮----
 /**
    * @private sign request and set recv window
@@ -23399,182 +23682,112 @@ private async buildRequest(
 // global headers for every request
 
 ================
-File: src/types/websockets/client.ts
+File: package.json
 ================
-import type { ClientRequestArgs } from 'http';
-import WebSocket from 'isomorphic-ws';
-⋮----
-/** General configuration for the WebsocketClient */
-export interface WSClientConfigurableOptions {
-  /**
-   * Your API key name.
-   *
-   * - For the Advanced Trade or App APIs, this is your API Key Name.
-   */
-  apiKey?: string;
-
-  /**
-   * Your API key secret.
-   *
-   * - For the Advanced Trade or App APIs, this is your API private key (including the -----BEGIN EC PRIVATE KEY-----\n etc).
-   */
-  apiSecret?: string;
-
-  /**
-   * Your API passphrase (NOT your account password). Only used for the API groups that use an API passphrase:
-   * - Coinbase Exchange API
-   * - Coinbase International API
-   * - Coinbase Prime API
-   */
-  apiPassphrase?: string;
-
-  /**
-   * For JWT auth (adv trade & app API), seconds until jwt expires. Defaults to 120 seconds.
-   */
-  jwtExpiresSeconds?: number;
-
-  /** How often to check if the connection is alive */
-  pingInterval?: number;
-
-  /** How long to wait for a pong (heartbeat reply) before assuming the connection is dead */
-  pongTimeout?: number;
-
-  /** Delay in milliseconds before respawning the connection */
-  reconnectTimeout?: number;
-
-  wsUrl?: string;
-
-  wsOptions?: {
-    protocols?: string[];
-    agent?: any;
-  } & (
-    | Omit<Partial<WebSocket.ClientOptions>, 'agent'>
-    | Omit<Partial<ClientRequestArgs>, 'agent'>
-  );
-
-  /**
-   * Connect to the sandbox for supported products
-   *
-   * - Coinbase Exchange: https://docs.cdp.coinbase.com/exchange/docs/sandbox
-   * - Coinbase International: https://docs.cdp.coinbase.com/intx/docs/sandbox
-   *
-   * - Coinbase Advanced Trade: No WebSocket sandbox (REST static sandbox only via RestClientOptions.useSandbox).
-   * - Coinbase App: No sandbox available.
-   * - Coinbase Prime: No sandbox available.
-   */
-  useSandbox?: boolean;
-
-  /**
-   * Allows you to provide a custom "signMessage" function, e.g. to use node's much faster createHmac method
-   *
-   * Used for Exchange, International and Prime HMAC signatures. Receives the prehash
-   * message and original API secret, and must return a base64-encoded signature.
-   * Does not apply to JWT authentication.
-   *
-   * Look in the examples folder for a demonstration on using node's createHmac instead.
-   */
-  customSignMessageFn?: (message: string, secret: string) => Promise<string>;
-
-  /**
-   * If you authenticated the WS API before, automatically try to re-authenticate the WS API if you're disconnected/reconnected for any reason.
-   */
-  reauthWSAPIOnReconnect?: boolean;
-
-  /**
-   * Time in milliseconds to wait for a Global WS API reply after sending. Default: 10000.
-   * Connection/authentication use their own lifecycle handling.
-   */
-  wsAPITimeout?: number;
+{
+  "name": "coinbase-api",
+  "version": "1.4.0",
+  "description": "Coinbase Advanced Trade SDK for Node.js and JavaScript. Complete Node.js & JavaScript SDK for Coinbase's Advanced Trade, App, Exchange, International, Prime & Commerce REST APIs and WebSockets, with TypeScript & strong end to end tests.",
+  "scripts": {
+    "clean": "rm -rf dist",
+    "build": "npm run clean && tsc -p tsconfig.esm.json && tsc -p tsconfig.cjs.json && bash ./postBuild.sh",
+    "pack": "webpack --config webpack/webpack.config.cjs",
+    "test": "NODE_OPTIONS='--experimental-vm-modules --no-warnings' jest --passWithNoTests --config=jest.config.ts",
+    "test:watch:raw": "jest --watch --passWithNoTests",
+    "test:watch": "npm run test -- --watch",
+    "test:watch:v": "node --no-warnings --experimental-vm-modules $( [ -f ./node_modules/.bin/jest ] && echo ./node_modules/.bin/jest || which jest ) --watch --passWithNoTests",
+    "betapublish": "npm publish --tag beta",
+    "lint": "eslint src"
+  },
+  "main": "dist/cjs/index.js",
+  "module": "dist/mjs/index.js",
+  "types": "dist/mjs/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/mjs/index.js",
+      "require": "./dist/cjs/index.js",
+      "types": "./dist/mjs/index.d.ts"
+    }
+  },
+  "type": "module",
+  "files": [
+    "dist/*",
+    "llms.txt"
+  ],
+  "author": "Tiago Siebler (https://siebly.io)",
+  "contributors": [
+    "Jerko J (https://github.com/JJ-Cro)"
+  ],
+  "dependencies": {
+    "@types/ws": "8.18.1",
+    "axios": "1.20.0",
+    "isomorphic-ws": "4.0.1",
+    "jose": "6.1.3",
+    "nanoid": "3.3.18",
+    "ws": "8.21.1"
+  },
+  "devDependencies": {
+    "@types/jest": "^29.5.12",
+    "@types/node": "^22.10.2",
+    "@typescript-eslint/eslint-plugin": "8.70.0",
+    "@typescript-eslint/parser": "8.70.0",
+    "eslint": "^8.29.0",
+    "eslint-config-prettier": "^9.1.0",
+    "eslint-plugin-prettier": "^5.1.3",
+    "eslint-plugin-require-extensions": "^0.1.3",
+    "eslint-plugin-simple-import-sort": "^12.1.1",
+    "jest": "^29.7.0",
+    "prettier": "^3.3.3",
+    "ts-jest": "^29.2.4",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.7.3",
+    "webpack": "^5.0.0",
+    "webpack-cli": "^4.0.0"
+  },
+  "overrides": {
+    "brace-expansion@<2": "1.1.21",
+    "brace-expansion@>=2 <3": "2.1.7",
+    "brace-expansion@>=5 <6": "5.0.12",
+    "fast-uri@>=3 <4": "3.1.8",
+    "js-yaml@>=3 <4": "3.15.2",
+    "js-yaml@>=4 <5": "4.3.2"
+  },
+  "keywords": [
+    "coinbase",
+    "coinbase advanced trade",
+    "advanced trade",
+    "coinbase advanced trade api",
+    "coinbase advanced trade sdk",
+    "coinbase api",
+    "coinbase node",
+    "coinbase node api",
+    "api",
+    "sdk",
+    "coinbase sdk",
+    "websocket",
+    "rest",
+    "rest api",
+    "trading bots",
+    "nodejs",
+    "trading",
+    "cryptocurrency",
+    "bitcoin",
+    "best"
+  ],
+  "funding": {
+    "type": "individual",
+    "url": "https://github.com/sponsors/tiagosiebler"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sieblyio/coinbase-api.git"
+  },
+  "bugs": {
+    "url": "https://github.com/sieblyio/coinbase-api/issues"
+  },
+  "homepage": "https://siebly.io/sdk/coinbase/javascript"
 }
-⋮----
-/**
-   * Your API key name.
-   *
-   * - For the Advanced Trade or App APIs, this is your API Key Name.
-   */
-⋮----
-/**
-   * Your API key secret.
-   *
-   * - For the Advanced Trade or App APIs, this is your API private key (including the -----BEGIN EC PRIVATE KEY-----\n etc).
-   */
-⋮----
-/**
-   * Your API passphrase (NOT your account password). Only used for the API groups that use an API passphrase:
-   * - Coinbase Exchange API
-   * - Coinbase International API
-   * - Coinbase Prime API
-   */
-⋮----
-/**
-   * For JWT auth (adv trade & app API), seconds until jwt expires. Defaults to 120 seconds.
-   */
-⋮----
-/** How often to check if the connection is alive */
-⋮----
-/** How long to wait for a pong (heartbeat reply) before assuming the connection is dead */
-⋮----
-/** Delay in milliseconds before respawning the connection */
-⋮----
-/**
-   * Connect to the sandbox for supported products
-   *
-   * - Coinbase Exchange: https://docs.cdp.coinbase.com/exchange/docs/sandbox
-   * - Coinbase International: https://docs.cdp.coinbase.com/intx/docs/sandbox
-   *
-   * - Coinbase Advanced Trade: No WebSocket sandbox (REST static sandbox only via RestClientOptions.useSandbox).
-   * - Coinbase App: No sandbox available.
-   * - Coinbase Prime: No sandbox available.
-   */
-⋮----
-/**
-   * Allows you to provide a custom "signMessage" function, e.g. to use node's much faster createHmac method
-   *
-   * Used for Exchange, International and Prime HMAC signatures. Receives the prehash
-   * message and original API secret, and must return a base64-encoded signature.
-   * Does not apply to JWT authentication.
-   *
-   * Look in the examples folder for a demonstration on using node's createHmac instead.
-   */
-⋮----
-/**
-   * If you authenticated the WS API before, automatically try to re-authenticate the WS API if you're disconnected/reconnected for any reason.
-   */
-⋮----
-/**
-   * Time in milliseconds to wait for a Global WS API reply after sending. Default: 10000.
-   * Connection/authentication use their own lifecycle handling.
-   */
-⋮----
-/**
- * WS configuration that's always defined, regardless of user configuration
- * (usually comes from defaults if there's no user-provided values)
- */
-export interface WebsocketClientOptions extends WSClientConfigurableOptions {
-  pingInterval: number;
-  pongTimeout: number;
-  reconnectTimeout: number;
-  useSandbox: boolean;
-  recvWindow: number;
-  /**
-   * If true, require a "receipt" that the connection is ready for use (e.g. a specific event type)
-   */
-  requireConnectionReadyConfirmation: boolean;
-  authPrivateConnectionsOnConnect: boolean;
-  authPrivateRequests: boolean;
-  reauthWSAPIOnReconnect: boolean;
-}
-⋮----
-/**
-   * If true, require a "receipt" that the connection is ready for use (e.g. a specific event type)
-   */
-⋮----
-export type WsMarket =
-  | 'advancedTrade'
-  | 'advancedTradeGlobal'
-  | 'exchange'
-  | 'international'
-  | 'prime';
 
 ================
 File: README.md
@@ -23600,7 +23813,9 @@ File: README.md
 
 [1]: https://www.npmjs.com/package/coinbase-api
 
-Coinbase Advanced Trade SDK for Node.js and JavaScript. Updated & performant JavaScript & Node.js SDK for Coinbase's Advanced Trade, App, Exchange, International, Prime & Commerce REST APIs and WebSockets:
+Coinbase Advanced Trade SDK for Node.js and JavaScript. Updated & performant JavaScript & Node.js SDK for Coinbase's Advanced Trade, App, Exchange, International, Prime & Commerce REST APIs and WebSockets.
+
+Take a look at our dedicated [Coinbase API quickstart guides for major frameworks and JavaScript runtimes](#frameworks--quickstart-guides).
 
 - Professional, robust & performant Coinbase SDK with extensive production use in live trading environments.
 - Complete integration with all Coinbase APIs - supports both retail and institutional REST clients and WebSockets:
@@ -23632,6 +23847,7 @@ Coinbase Advanced Trade SDK for Node.js and JavaScript. Updated & performant Jav
 ## Table of Contents
 
 - [Installation](#installation)
+  - [Frameworks & Quickstart Guides](#frameworks--quickstart-guides)
 - [Examples](#examples)
 - [Issues & Discussion](#issues--discussion)
 - [Related Projects](#related-projects)
@@ -23639,6 +23855,7 @@ Coinbase Advanced Trade SDK for Node.js and JavaScript. Updated & performant Jav
 - [Structure](#structure)
 - [Usage](#usage)
   - [REST API Clients](#rest-api)
+    - [Edge runtimes / native fetch (optional)](#edge-runtimes--native-fetch-optional)
     - [CBAdvancedTradeClient](#cbadvancedtradeclient)
     - [CBAdvancedTradeGlobalClient](#cbadvancedtradeglobalclient)
     - [CBAppClient](#cbappclient)
@@ -23652,7 +23869,10 @@ Coinbase Advanced Trade SDK for Node.js and JavaScript. Updated & performant Jav
     - [WebSocket Event Handling](#listening-and-subscribing-to-websocket-events)
 - [Customise Logging](#customise-logging)
 - [Browser/Frontend Usage](#browserfrontend-usage)
-  - [Webpack](#webpack)
+  - [Vite and React](#vite-and-react)
+  - [Next.js and server-side requests](#nextjs-and-server-side-requests)
+  - [React Native and Expo](#react-native-and-expo)
+  - [Standalone Webpack bundle](#standalone-webpack-bundle)
 - [LLMs & AI](#use-with-llms--ai)
 - [Used By](#used-by)
 - [Contributions & Thanks](#contributions--thanks)
@@ -23660,6 +23880,20 @@ Coinbase Advanced Trade SDK for Node.js and JavaScript. Updated & performant Jav
 ## Installation
 
 `npm install --save coinbase-api`
+
+### Frameworks & Quickstart Guides
+
+Our complete Coinbase SDK supports all the major JavaScript runtimes. For maximum convenience, we've included guides to quickly get you started with the most popular runtimes. If you're not sure how to use this SDK with a runtime or framework not listed here, feel free to [open an issue on GitHub](https://github.com/sieblyio/coinbase-api/issues).
+
+| Runtime                    | Details                                                                                                                                                                                                                                                                                                                                                                                                          |
+| -------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Backend (trading bots)     | Using [Node.js and JavaScript](https://sieblyio.github.io/docs/coinbase/environments/node.html), [Node.js and TypeScript](https://sieblyio.github.io/docs/coinbase/environments/typescript.html), [Bun](https://sieblyio.github.io/docs/coinbase/environments/bun.html), or [Deno](https://sieblyio.github.io/docs/coinbase/environments/deno.html). This is the recommendation for algorithmic trading systems. |
+| Frontend / Web Development | Using [React with Vite](https://sieblyio.github.io/docs/coinbase/environments/react.html) or [Vite with plain JavaScript](https://sieblyio.github.io/docs/coinbase/environments/vite.html). Display REST and WebSocket prices in the browser.                                                                                                                                                                    |
+| Next.js App Router         | Using the [Next.js App Router](https://sieblyio.github.io/docs/coinbase/environments/next.html) to serve the price from a Route Handler running on Node.js.                                                                                                                                                                                                                                                      |
+| Mobile (iOS & Android)     | Using [React Native with Expo for iOS and Android](https://sieblyio.github.io/docs/coinbase/environments/expo.html). The example guides you to display the current BTC-USD price from Coinbase and stream updates over WebSockets.                                                                                                                                                                               |
+| Cloudflare Workers         | [Cloudflare Workers](https://sieblyio.github.io/docs/coinbase/environments/cloudflare-workers.html). Return a public price from a Worker, with a separate example for authenticated orders.                                                                                                                                                                                                                      |
+
+Refer to [runtime setup](https://sieblyio.github.io/docs/coinbase/compatibility.html) for installation commands, project configuration, and public price examples.
 
 ## Examples
 
@@ -23677,9 +23911,11 @@ Refer to the [examples](./examples) folder for implementation examples.
 
 Check out our JavaScript/TypeScript/Node.js SDKs & Projects:
 
-- Visit our website: [https://Siebly.io](https://siebly.io/)
-- Try our REST API & WebSocket SDKs published on npmjs:
+- Visit our website: [Siebly JavaScript SDKs for Crypto Exchange APIs](https://siebly.io/)
+- Visit our rich technical documentation: [Documentation for Siebly JavaScript SDKs](https://sieblyio.github.io/docs)
+- Try our REST API & WebSocket SDKs published on npmjs & open-sourced on GitHub:
   - [Bybit JavaScript SDK: bybit-api](https://www.npmjs.com/package/bybit-api)
+  - [Hyperliquid JavaScript SDK: @siebly/hyperliquid-api](https://www.npmjs.com/package/@siebly/hyperliquid-api)
   - [Kraken JavaScript SDK: @siebly/kraken-api](https://www.npmjs.com/package/@siebly/kraken-api)
   - [OKX JavaScript SDK: okx-api](https://www.npmjs.com/package/okx-api)
   - [Binance JavaScript SDK: binance](https://www.npmjs.com/package/binance)
@@ -23696,6 +23932,13 @@ Check out our JavaScript/TypeScript/Node.js SDKs & Projects:
   <!-- template_related_projects_end -->
 
 ## Documentation
+
+Start with the [Coinbase SDK documentation](https://sieblyio.github.io/docs/coinbase/) for step-by-step guides and the generated API reference:
+
+- [Quickstart](https://sieblyio.github.io/docs/coinbase/getting-started.html): read public market data with Node.js.
+- [Choose a Coinbase API](https://sieblyio.github.io/docs/coinbase/products.html): Advanced Trade, Global derivatives, Exchange, International, Prime, App or Commerce.
+- [Frameworks and runtimes](https://sieblyio.github.io/docs/coinbase/compatibility.html): runnable projects for Node.js, TypeScript, Vite, React, Next.js, Bun, Deno and Expo.
+- [API reference](https://sieblyio.github.io/docs/coinbase/api/): exported clients, methods and types.
 
 Most methods accept JS objects. These can be populated using parameters specified by Coinbase's API documentation, or check the type definition in each class within this repository.
 
@@ -23739,6 +23982,37 @@ To use any of Coinbase's REST APIs in JavaScript/TypeScript/Node.js, import (or 
 - [CBInternationalClient](./src/CBInternationalClient.ts)
 - [CBPrimeClient](./src/CBPrimeClient.ts)
 - [CBCommerceClient](./src/CBCommerceClient.ts)
+
+### Edge runtimes / native fetch (optional)
+
+All REST clients accept an optional `customFetchFn` function. Leave it unset to
+continue using axios, or pass your runtime's native fetch:
+
+```ts
+import { CBAppClient } from 'coinbase-api';
+
+const client = new CBAppClient({ customFetchFn: fetch });
+const price = await client.getSpotPrice({ currencyPair: 'BTC-USD' });
+
+// Cloudflare Workers with a service binding / egress fetcher:
+const workerClient = new CBAppClient({
+  customFetchFn: (url, init) => env.MY_FETCHER.fetch(url, init),
+});
+```
+
+Credentials and signing use the same REST options as usual. Wrappers can add
+their own `signal` or `cache: 'no-store'`. The package exports structural types
+`CustomFetch`, `CustomFetchRequestInit`, and `CustomFetchResponse`; no DOM library
+is required.
+
+Axios-only transport settings in the second constructor argument, including
+adapters, agents, interceptors, and request/response transforms, are not applied
+in this mode. The configured `timeout` becomes an AbortSignal when the runtime
+supports `AbortSignal.timeout()`. Responses and HTTP/API errors use the existing
+SDK parsing; errors thrown by your fetch function are returned unchanged.
+Binary and multipart request bodies are rejected locally; use the default axios
+transport for those endpoints.
+Runtime transport headers (e.g. User-Agent, Accept-Encoding) can differ between axios and fetch.
 
 #### CBAdvancedTradeClient
 
@@ -24254,15 +24528,35 @@ const ws = new WebsocketClient(
 
 ## Browser/Frontend Usage
 
-### Webpack
+The npm package includes ES module and CommonJS builds. You do not need to build the SDK's standalone Webpack bundle to use it in a frontend project. Choose the setup for your application below.
 
-Build a bundle using webpack:
+### Vite and React
 
-- `npm install`
-- `npm run build`
-- `npm run pack`
+Use the [Vite guide](https://sieblyio.github.io/docs/coinbase/environments/vite.html) or [React guide](https://sieblyio.github.io/docs/coinbase/environments/react.html) for a complete public market-data project that imports `coinbase-api` from npm.
 
-The bundle can be found in `dist/`. Altough usage should be largely consistent, smaller differences will exist. Documentation is still TODO.
+Keep the supplied bundler configuration with the example: it provides EventEmitter and excludes the SDK's Node-only JWT signer. These browser examples use public Advanced Trade data. Keep private keys and API credentials in a secure server-side environment and make authenticated calls there.
+
+Browser REST requests also depend on Coinbase's CORS policy. If a request is blocked, call the SDK through your application's server route instead. A development proxy does not solve CORS for a deployed application.
+
+### Next.js and server-side requests
+
+The [Next.js guide](https://sieblyio.github.io/docs/coinbase/environments/next.html) runs the SDK in a Node.js Route Handler and returns the result to the frontend. Use this pattern when requests need credentials or cannot be made directly from the browser.
+
+### React Native and Expo
+
+Follow the [Expo guide](https://sieblyio.github.io/docs/coinbase/environments/expo.html) for its Metro configuration, public-data auth helper and required polyfills. Browser bundler configuration is not interchangeable with Metro configuration. The example uses public Advanced Trade data; keep authenticated operations on your server.
+
+### Standalone Webpack bundle
+
+If you need a standalone UMD bundle rather than npm imports in your application, the SDK repository includes a [Webpack configuration](./webpack/webpack.config.cjs). From a checkout of this repository:
+
+```sh
+npm install
+npm run build
+npm run pack
+```
+
+The configuration writes `dist/coinbaseapi.js` with the `coinbaseapi` global name. This is a separate packaging option, not a required step for the framework guides above. Browser-specific configuration and API access restrictions still apply.
 
 ## Use with LLMs & AI
 
@@ -24294,6 +24588,7 @@ Have my projects helped you? Share the love, there are many ways you can show yo
   - Binance (receive a 20% fee discount!): https://accounts.binance.com/register?ref=OKFFGIJJ
   - HyperLiquid (receive a 4% fee discount!): https://app.hyperliquid.xyz/join/SIEBLY
   - Gate: https://www.gate.io/signup/NODESDKS?ref_type=103
+  - Kucoin (receive a 10% fee discount!): https://www.kucoin.com/r/broker/SIEBLYSDK <!--  OR https://www.kucoin.com/r/rf/CXEEUWJ3 -->
 
 <!---
 old ones:
@@ -24317,114 +24612,6 @@ Contributions are encouraged, I will review any incoming pull requests. See the 
 [![Star History Chart](https://api.star-history.com/svg?repos=sieblyio/bybit-api,sieblyio/okx-api,sieblyio/binance,sieblyio/bitget-api,sieblyio/bitmart-api,sieblyio/gateio-api,sieblyio/kucoin-api,sieblyio/coinbase-api,sieblyio/orderbooks,sieblyio/accountstate,sieblyio/awesome-crypto-examples&type=Date)](https://star-history.com/#sieblyio/bybit-api&sieblyio/okx-api&sieblyio/binance&sieblyio/bitget-api&sieblyio/bitmart-api&sieblyio/gateio-api&sieblyio/kucoin-api&sieblyio/coinbase-api&sieblyio/orderbooks&sieblyio/accountstate&sieblyio/awesome-crypto-examples&Date)
 
 <!-- template_star_history_end -->
-
-================
-File: package.json
-================
-{
-  "name": "coinbase-api",
-  "version": "1.3.2",
-  "description": "Coinbase Advanced Trade SDK for Node.js and JavaScript. Complete Node.js & JavaScript SDK for Coinbase's Advanced Trade, App, Exchange, International, Prime & Commerce REST APIs and WebSockets, with TypeScript & strong end to end tests.",
-  "scripts": {
-    "clean": "rm -rf dist",
-    "build": "npm run clean && tsc -p tsconfig.esm.json && tsc -p tsconfig.cjs.json && bash ./postBuild.sh",
-    "pack": "webpack --config webpack/webpack.config.cjs",
-    "test": "NODE_OPTIONS='--experimental-vm-modules --no-warnings' jest --passWithNoTests --config=jest.config.ts",
-    "test:watch:raw": "jest --watch --passWithNoTests",
-    "test:watch": "npm run test -- --watch",
-    "test:watch:v": "node --no-warnings --experimental-vm-modules $( [ -f ./node_modules/.bin/jest ] && echo ./node_modules/.bin/jest || which jest ) --watch --passWithNoTests",
-    "betapublish": "npm publish --tag beta",
-    "lint": "eslint src"
-  },
-  "main": "dist/cjs/index.js",
-  "module": "dist/mjs/index.js",
-  "types": "dist/mjs/index.d.ts",
-  "exports": {
-    ".": {
-      "import": "./dist/mjs/index.js",
-      "require": "./dist/cjs/index.js",
-      "types": "./dist/mjs/index.d.ts"
-    }
-  },
-  "type": "module",
-  "files": [
-    "dist/*",
-    "llms.txt"
-  ],
-  "author": "Tiago Siebler (https://siebly.io)",
-  "contributors": [
-    "Jerko J (https://github.com/JJ-Cro)"
-  ],
-  "dependencies": {
-    "@types/ws": "8.18.1",
-    "axios": "1.20.0",
-    "isomorphic-ws": "4.0.1",
-    "jose": "6.1.3",
-    "nanoid": "3.3.18",
-    "ws": "8.21.1"
-  },
-  "devDependencies": {
-    "@types/jest": "^29.5.12",
-    "@types/node": "^22.10.2",
-    "@typescript-eslint/eslint-plugin": "8.70.0",
-    "@typescript-eslint/parser": "8.70.0",
-    "eslint": "^8.29.0",
-    "eslint-config-prettier": "^9.1.0",
-    "eslint-plugin-prettier": "^5.1.3",
-    "eslint-plugin-require-extensions": "^0.1.3",
-    "eslint-plugin-simple-import-sort": "^12.1.1",
-    "jest": "^29.7.0",
-    "prettier": "^3.3.3",
-    "ts-jest": "^29.2.4",
-    "ts-node": "^10.9.2",
-    "typescript": "^5.7.3",
-    "webpack": "^5.0.0",
-    "webpack-cli": "^4.0.0"
-  },
-  "overrides": {
-    "brace-expansion@<2": "1.1.21",
-    "brace-expansion@>=2 <3": "2.1.7",
-    "brace-expansion@>=5 <6": "5.0.12",
-    "fast-uri@>=3 <4": "3.1.8",
-    "js-yaml@>=3 <4": "3.15.2",
-    "js-yaml@>=4 <5": "4.3.2"
-  },
-  "keywords": [
-    "coinbase",
-    "coinbase advanced trade",
-    "advanced trade",
-    "coinbase advanced trade api",
-    "coinbase advanced trade sdk",
-    "coinbase api",
-    "coinbase node",
-    "coinbase node api",
-    "api",
-    "sdk",
-    "coinbase sdk",
-    "websocket",
-    "rest",
-    "rest api",
-    "trading bots",
-    "nodejs",
-    "trading",
-    "cryptocurrency",
-    "bitcoin",
-    "best"
-  ],
-  "funding": {
-    "type": "individual",
-    "url": "https://github.com/sponsors/tiagosiebler"
-  },
-  "license": "MIT",
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/sieblyio/coinbase-api.git"
-  },
-  "bugs": {
-    "url": "https://github.com/sieblyio/coinbase-api/issues"
-  },
-  "homepage": "https://siebly.io/sdk/coinbase/javascript"
-}
 
 
 

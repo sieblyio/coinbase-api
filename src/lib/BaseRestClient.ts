@@ -1,4 +1,9 @@
-import axios, { AxiosRequestConfig, AxiosResponse, Method } from 'axios';
+import axios, {
+  AxiosHeaders,
+  AxiosRequestConfig,
+  AxiosResponse,
+  Method,
+} from 'axios';
 // NOTE: https.Agent is Node.js-only and not available in browser environments
 // Browser builds (via webpack) exclude this module - see webpack.config.js fallback settings
 import https from 'https';
@@ -24,11 +29,13 @@ import { signJWT } from './jwtNode.js';
 import { neverGuard } from './misc-util.js';
 import {
   APIIDPrefix,
+  assertCustomFetchFnParamsSupported,
   getRestBaseUrl,
   logInvalidOrderId,
   REST_CLIENT_TYPE_ENUM,
   RestClientOptions,
   RestClientType,
+  sendCustomFetchFn,
   serializeParams,
 } from './requestUtils.js';
 import { signMessage } from './webCryptoAPI.js';
@@ -159,7 +166,7 @@ export abstract class BaseRestClient {
       ...restClientOptions,
     };
 
-    const VERSION = '0.1.0';
+    const VERSION = '1.4.0';
     const USER_AGENT = `${APIIDPrefix}/${VERSION}`;
 
     this.globalRequestOptions = {
@@ -298,6 +305,10 @@ export abstract class BaseRestClient {
       endpoint.startsWith('/') ? '' : '/',
     );
 
+    if (typeof this.options.customFetchFn === 'function') {
+      assertCustomFetchFnParamsSupported(params);
+    }
+
     // Build a request and handle signature process
     const options = await this.buildRequest(
       method,
@@ -312,6 +323,33 @@ export abstract class BaseRestClient {
     }
 
     // Dispatch request
+    if (typeof this.options.customFetchFn === 'function') {
+      const fetchFn = this.options.customFetchFn;
+      // Fetch/network errors must reach the caller unchanged.
+      const response = await sendCustomFetchFn(fetchFn, {
+        url: axios.getUri({ url: options.url, params: options.params }),
+        method: options.method,
+        headers: new AxiosHeaders(options.headers as AxiosHeaders).toJSON(true),
+        data: options.data,
+        timeout: options.timeout,
+      });
+      try {
+        if (response.status < 200 || response.status >= 300) {
+          throw {
+            response,
+            message: `Request failed with status code ${response.status}`,
+          };
+        }
+        return this.parseResponse(response);
+      } catch (e) {
+        return this.parseException(
+          e,
+          { method, endpoint, requestUrl, params },
+          options,
+        );
+      }
+    }
+
     return axios(options)
       .then((response) => this.parseResponse(response))
       .catch((e) =>
@@ -324,7 +362,7 @@ export abstract class BaseRestClient {
   }
 
   /** Validate the response and extract the payload for this product group. */
-  private parseResponse(response: AxiosResponse): any {
+  private parseResponse(response: Pick<AxiosResponse, 'status' | 'data'>): any {
     if (!(response.status >= 200 && response.status <= 204)) {
       throw { response };
     }
@@ -438,12 +476,22 @@ export abstract class BaseRestClient {
 
     // Something happened in setting up the request that triggered an error
     if (!error.response) {
-      if (!error.request) {
+      if (!error.request && error.message) {
         throw error.message;
       }
 
+      // Exchange results and other non-axios values must pass through unchanged.
+      if (!axios.isAxiosError(error)) {
+        throw error;
+      }
+
       // request made but no response received
-      throw error;
+      throw Object.assign(new Error(error.message), {
+        code: error.code,
+        name: error.name,
+        stack: error.stack,
+        requestOptions: this.getDiagnosticRequestOptions(),
+      });
     }
 
     // The request was made and the server responded with a status code
@@ -465,6 +513,18 @@ export abstract class BaseRestClient {
         cdpApiKey: 'omittedFromError',
       },
       requestParams: context,
+    };
+  }
+
+  private getDiagnosticRequestOptions() {
+    // Exclude credentials, signers, URLs, headers, and unknown options.
+    return {
+      useSandbox: this.options.useSandbox,
+      keepAlive: this.options.keepAlive,
+      keepAliveMsecs: this.options.keepAliveMsecs,
+      jwtExpiresSeconds: this.options.jwtExpiresSeconds,
+      strictParamValidation: this.options.strictParamValidation,
+      parseExceptions: this.options.parseExceptions,
     };
   }
 

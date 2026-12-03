@@ -292,6 +292,14 @@ export interface CBAppCryptocurrency {
  *
  */
 
+export interface CBAppPriceResponse {
+  data: {
+    amount: string;
+    base: string;
+    currency: string;
+  };
+}
+
 /**
  *
  * DATA - Time Endpoints
