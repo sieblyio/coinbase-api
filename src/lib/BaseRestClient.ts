@@ -1,4 +1,5 @@
 import axios, {
+  AxiosError,
   AxiosHeaders,
   AxiosRequestConfig,
   AxiosResponse,
@@ -485,11 +486,12 @@ export abstract class BaseRestClient {
         throw error;
       }
 
-      // request made but no response received
-      throw Object.assign(new Error(error.message), {
-        code: error.code,
-        name: error.name,
-        stack: error.stack,
+      // request made but no response received.
+      // Throw a fresh AxiosError so axios.isAxiosError() still holds, without
+      // the original config, request or cause (signed headers, keys, URLs).
+      const redactedError = new AxiosError(error.message, error.code);
+      redactedError.stack = error.stack;
+      throw Object.assign(redactedError, {
         requestOptions: this.getDiagnosticRequestOptions(),
       });
     }
