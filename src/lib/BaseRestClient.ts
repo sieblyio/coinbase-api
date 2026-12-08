@@ -1,6 +1,5 @@
 import axios, {
   AxiosError,
-  AxiosHeaders,
   AxiosRequestConfig,
   AxiosResponse,
   Method,
@@ -31,6 +30,7 @@ import { neverGuard } from './misc-util.js';
 import {
   APIIDPrefix,
   assertCustomFetchFnParamsSupported,
+  CustomFetchFnResult,
   getRestBaseUrl,
   logInvalidOrderId,
   REST_CLIENT_TYPE_ENUM,
@@ -170,13 +170,16 @@ export abstract class BaseRestClient {
     const VERSION = '1.4.0';
     const USER_AGENT = `${APIIDPrefix}/${VERSION}`;
 
+    const hasCustomFetchFn = typeof this.options.customFetchFn === 'function';
     this.globalRequestOptions = {
       /** in ms == 5 minutes by default */
       timeout: 1000 * 60 * 5,
       /** inject custom rquest options based on axios specs - see axios docs for more guidance on AxiosRequestConfig: https://github.com/axios/axios#request-config */
-      ...networkOptions,
+      ...(hasCustomFetchFn
+        ? { timeout: networkOptions.timeout ?? 1000 * 60 * 5 }
+        : networkOptions),
       headers: {
-        ...networkOptions.headers,
+        ...(hasCustomFetchFn ? undefined : networkOptions.headers),
         'Content-Type': 'application/json',
         locale: 'en-US',
         'User-Agent': USER_AGENT,
@@ -196,7 +199,7 @@ export abstract class BaseRestClient {
     // NOTE: This is Node.js-only functionality. In browser environments, this code is skipped
     // as the 'https' module is excluded via webpack fallback configuration.
     // Browser connection pooling is handled automatically by the browser itself.
-    if (this.options.keepAlive) {
+    if (this.options.keepAlive && !hasCustomFetchFn) {
       // Extract existing https agent parameters, if provided, to prevent the keepAlive flag from overwriting an existing https agent completely
       const existingHttpsAgent = this.globalRequestOptions.httpsAgent as
         | https.Agent
@@ -323,43 +326,47 @@ export abstract class BaseRestClient {
       console.log('full request: ', options);
     }
 
-    // Dispatch request
+    const requestParams = { method, endpoint, requestUrl, params };
+
+    let request: Promise<CustomFetchFnResult | AxiosResponse>;
     if (typeof this.options.customFetchFn === 'function') {
       const fetchFn = this.options.customFetchFn;
-      // Fetch/network errors must reach the caller unchanged.
+      const headers: AxiosRequestConfig['headers'] = { ...options.headers };
+      if (
+        options.data !== undefined &&
+        !Object.entries(headers).some(
+          ([key, value]) =>
+            key.toLowerCase() === 'content-type' && value != null,
+        )
+      ) {
+        headers['content-type'] = 'application/json';
+      }
+
+      // Await fetch outside the parsing catch so caller-supplied errors retain identity.
       const response = await sendCustomFetchFn(fetchFn, {
         url: axios.getUri({ url: options.url, params: options.params }),
         method: options.method,
-        headers: new AxiosHeaders(options.headers as AxiosHeaders).toJSON(true),
+        headers,
         data: options.data,
         timeout: options.timeout,
       });
-      try {
-        if (response.status < 200 || response.status >= 300) {
-          throw {
+      if (response.status < 200 || response.status >= 300) {
+        this.parseException(
+          {
             response,
             message: `Request failed with status code ${response.status}`,
-          };
-        }
-        return this.parseResponse(response);
-      } catch (e) {
-        return this.parseException(
-          e,
-          { method, endpoint, requestUrl, params },
+          },
+          requestParams,
           options,
         );
       }
+      request = Promise.resolve(response);
+    } else {
+      request = axios(options);
     }
-
-    return axios(options)
+    return request
       .then((response) => this.parseResponse(response))
-      .catch((e) =>
-        this.parseException(
-          e,
-          { method, endpoint, requestUrl, params },
-          options,
-        ),
-      );
+      .catch((e) => this.parseException(e, requestParams, options));
   }
 
   /** Validate the response and extract the payload for this product group. */
@@ -475,7 +482,7 @@ export abstract class BaseRestClient {
       throw error;
     }
 
-    // Something happened in setting up the request that triggered an error
+    // Something happened in setting up the request that triggered an Error
     if (!error.response) {
       if (!error.request && error.message) {
         throw error.message;
