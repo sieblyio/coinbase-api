@@ -21387,347 +21387,6 @@ getWalletDepositInstructions(
   ): Promise<any>
 
 ================
-File: src/lib/requestUtils.ts
-================
-import { CustomOrderIdProperty } from '../types/shared.types.js';
-⋮----
-/**
- * Used to switch how authentication/requests work under the hood
- */
-⋮----
-/** Coinbase Advanced Trade API */
-⋮----
-/**
-   * Coinbase Advanced Trade global derivatives on Advanced Trade:
-   * https://docs.cdp.coinbase.com/coinbase-app/advanced-trade-apis/guides/derivatives/overview
-   *
-   * Technical migration guide regarding Coinbase's new Deribit-powered gateway running on the Starbase platform:
-   * https://docs.cdp.coinbase.com/coinbase-app/advanced-trade-apis/guides/derivatives/technical
-   */
-⋮----
-/** Coinbase App API */
-⋮----
-/** Coinbase Exchange API */
-⋮----
-/** Coinbase Prime API */
-⋮----
-/** Coinbase International API */
-⋮----
-/** Coinbase Commerce API */
-⋮----
-export type RestClientType =
-  (typeof REST_CLIENT_TYPE_ENUM)[keyof typeof REST_CLIENT_TYPE_ENUM];
-⋮----
-// Global Derivatives JSON-RPC gateway. Methods are POST /api/v2.
-// https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/introduction
-⋮----
-// Static Advanced Trade sandbox (mocked accounts/orders). No matching engine / WebSocket sandbox.
-// https://docs.cdp.coinbase.com/coinbase-app/advanced-trade-apis/sandbox
-⋮----
-export interface CustomFetchRequestInit {
-  method: string;
-  headers: Record<string, string>;
-  body?: string;
-  signal?: AbortSignal;
-}
-⋮----
-export interface CustomFetchResponse {
-  status: number;
-  statusText: string;
-  headers: { forEach(callback: (value: string, key: string) => void): void };
-  text(): Promise<string>;
-}
-⋮----
-headers:
-text(): Promise<string>;
-⋮----
-export type CustomFetch = (
-  url: string,
-  init: CustomFetchRequestInit,
-) => Promise<CustomFetchResponse>;
-⋮----
-// --- BEGIN shared customFetchFn transport ---
-/**
- * Shared custom fetch transport skeleton. Keep this block identical across Siebly SDKs so a fix can be copied everywhere.
- *
- * Requires `CustomFetchRequestInit` and `CustomFetchResponse` in scope.
- * URL building, content-type defaults and non-2xx handling stay in each SDK.
- */
-⋮----
-/**
- * Reject binary, multipart and stream values, including nested values.
- * Call it on the original params before signing, and again on the final body.
- */
-export function assertCustomFetchFnParamsSupported(
-  value: unknown,
-  seen = new WeakSet<object>(),
-): void
-⋮----
-export interface CustomFetchFnRequest {
-  /** Final request URL, including any query string. */
-  url: string;
-  method?: string;
-  headers?: object | null;
-  data?: unknown;
-  timeout?: number;
-}
-⋮----
-/** Final request URL, including any query string. */
-⋮----
-export interface CustomFetchFnResult {
-  data: any;
-  status: number;
-  statusText: string;
-  headers: Record<string, string>;
-}
-⋮----
-/**
- * Send one request through a fetch-compatible function and return an axios-like response.
- * Errors thrown by fetchFn are not caught. Non-2xx responses are returned, not thrown.
- */
-export async function sendCustomFetchFn(
-  fetchFn: (
-    url: string,
-    init: CustomFetchRequestInit,
-  ) => Promise<CustomFetchResponse>,
-  request: CustomFetchFnRequest,
-): Promise<CustomFetchFnResult>
-⋮----
-// Keep non-JSON bodies as text, as axios does.
-⋮----
-// --- END shared customFetchFn transport ---
-⋮----
-export interface RestClientOptions {
-  /**
-   * Your API key name.
-   *
-   * - For the Advanced Trade or App APIs, this is your API Key Name.
-   */
-  apiKey?: string;
-
-  /**
-   * Your API key secret.
-   *
-   * - For the Advanced Trade or App APIs, this is your API private key (including the -----BEGIN EC PRIVATE KEY-----\n etc).
-   */
-  apiSecret?: string;
-
-  /**
-   * Your API passphrase (NOT your account password). Only used for the API groups that use an API passphrase:
-   * - Coinbase Exchange API
-   * - Coinbase International API
-   * - Coinbase Prime API
-   */
-  apiPassphrase?: string;
-
-  /**
-   * For the Advanced Trade or App APIs, instead of passing the key name and
-   * private key, you can also parse the exported "cdp_api_key.json" into an object and pass it here.
-   *
-   * It will automatically get parsed into the apiKey & apiSecret configuration parameters.
-   */
-  cdpApiKey?: {
-    name: string;
-    privateKey: string;
-  };
-
-  /**
-   * https://docs.cdp.coinbase.com/coinbase-app/docs/localization
-   *
-   * The Coinbase App API supports localization for error messages and other strings.
-   * Localization is defined in each request with Accept-Language header.
-   *
-   * Accepted values are currently as below. Note: this may not work for all coinbase product groups.
-   */
-  localisation?:
-    | 'de'
-    | 'en'
-    | 'es'
-    | 'es-mx'
-    | 'fr'
-    | 'id'
-    | 'it'
-    | 'nl'
-    | 'pt'
-    | 'pt-br';
-
-  /**
-   * Connect to the sandbox for supported products
-   *
-   * - Coinbase Advanced Trade: static REST sandbox (mocked accounts/orders, no matching engine):
-   *   https://docs.cdp.coinbase.com/coinbase-app/advanced-trade-apis/sandbox
-   * - Coinbase Exchange: https://docs.cdp.coinbase.com/exchange/docs/sandbox
-   * - Coinbase International: https://docs.cdp.coinbase.com/intx/docs/sandbox
-   *
-   * - Coinbase App: No sandbox available.
-   * - Coinbase Prime: No sandbox available.
-   * - Coinbase Commerce: No sandbox available.
-   */
-  useSandbox?: boolean;
-
-  /**
-   * Enable keep alive for REST API requests (via axios).
-   * See: https://github.com/tiagosiebler/bybit-api/issues/368
-   */
-  keepAlive?: boolean;
-
-  /**
-   * When using HTTP KeepAlive, how often to send TCP KeepAlive packets over sockets being kept alive. Default = 1000.
-   * Only relevant if keepAlive is set to true.
-   * Default: 1000 (defaults comes from https agent)
-   */
-  keepAliveMsecs?: number;
-
-  /**
-   * For JWT auth (adv trade & app API), seconds until jwt expires. Defaults to 120 seconds.
-   */
-  jwtExpiresSeconds?: number;
-
-  /** Default: false. If true, we'll throw errors if any params are undefined */
-  strictParamValidation?: boolean;
-
-  /**
-   * Optionally override API protocol + domain
-   * e.g baseUrl: 'https://api.differentUrl.com'
-   **/
-  baseUrl?: string;
-
-  /** Default: true. whether to try and post-process request exceptions (and throw them). */
-  parseExceptions?: boolean;
-
-  /**
-   * Optional. When `customFetchFn` is set, REST requests are sent with this fetch-compatible function instead of axios.
-   * Pass `fetch` (the runtime's native fetch) or your own wrapper (e.g. env.fetch on Cloudflare Workers,
-   * a fetcher that adds an AbortSignal or `cache: 'no-store'`). Default: unset (axios).
-   * Axios-only settings (the axios requestOptions/second constructor arg, adapters, agents, interceptors) are not applied in this mode,
-   * except `timeout`, which becomes an AbortSignal when the runtime supports AbortSignal.timeout().
-   */
-  customFetchFn?: (
-    url: string,
-    init: CustomFetchRequestInit,
-  ) => Promise<CustomFetchResponse>;
-}
-⋮----
-/**
-   * Your API key name.
-   *
-   * - For the Advanced Trade or App APIs, this is your API Key Name.
-   */
-⋮----
-/**
-   * Your API key secret.
-   *
-   * - For the Advanced Trade or App APIs, this is your API private key (including the -----BEGIN EC PRIVATE KEY-----\n etc).
-   */
-⋮----
-/**
-   * Your API passphrase (NOT your account password). Only used for the API groups that use an API passphrase:
-   * - Coinbase Exchange API
-   * - Coinbase International API
-   * - Coinbase Prime API
-   */
-⋮----
-/**
-   * For the Advanced Trade or App APIs, instead of passing the key name and
-   * private key, you can also parse the exported "cdp_api_key.json" into an object and pass it here.
-   *
-   * It will automatically get parsed into the apiKey & apiSecret configuration parameters.
-   */
-⋮----
-/**
-   * https://docs.cdp.coinbase.com/coinbase-app/docs/localization
-   *
-   * The Coinbase App API supports localization for error messages and other strings.
-   * Localization is defined in each request with Accept-Language header.
-   *
-   * Accepted values are currently as below. Note: this may not work for all coinbase product groups.
-   */
-⋮----
-/**
-   * Connect to the sandbox for supported products
-   *
-   * - Coinbase Advanced Trade: static REST sandbox (mocked accounts/orders, no matching engine):
-   *   https://docs.cdp.coinbase.com/coinbase-app/advanced-trade-apis/sandbox
-   * - Coinbase Exchange: https://docs.cdp.coinbase.com/exchange/docs/sandbox
-   * - Coinbase International: https://docs.cdp.coinbase.com/intx/docs/sandbox
-   *
-   * - Coinbase App: No sandbox available.
-   * - Coinbase Prime: No sandbox available.
-   * - Coinbase Commerce: No sandbox available.
-   */
-⋮----
-/**
-   * Enable keep alive for REST API requests (via axios).
-   * See: https://github.com/tiagosiebler/bybit-api/issues/368
-   */
-⋮----
-/**
-   * When using HTTP KeepAlive, how often to send TCP KeepAlive packets over sockets being kept alive. Default = 1000.
-   * Only relevant if keepAlive is set to true.
-   * Default: 1000 (defaults comes from https agent)
-   */
-⋮----
-/**
-   * For JWT auth (adv trade & app API), seconds until jwt expires. Defaults to 120 seconds.
-   */
-⋮----
-/** Default: false. If true, we'll throw errors if any params are undefined */
-⋮----
-/**
-   * Optionally override API protocol + domain
-   * e.g baseUrl: 'https://api.differentUrl.com'
-   **/
-⋮----
-/** Default: true. whether to try and post-process request exceptions (and throw them). */
-⋮----
-/**
-   * Optional. When `customFetchFn` is set, REST requests are sent with this fetch-compatible function instead of axios.
-   * Pass `fetch` (the runtime's native fetch) or your own wrapper (e.g. env.fetch on Cloudflare Workers,
-   * a fetcher that adds an AbortSignal or `cache: 'no-store'`). Default: unset (axios).
-   * Axios-only settings (the axios requestOptions/second constructor arg, adapters, agents, interceptors) are not applied in this mode,
-   * except `timeout`, which becomes an AbortSignal when the runtime supports AbortSignal.timeout().
-   */
-⋮----
-export function serializeParams<T extends Record<string, any> | undefined = {}>(
-  params: T,
-  strict_validation: boolean | undefined,
-  encodeValues: boolean,
-  prefixWith: string,
-  explodeArrayParameters: boolean,
-): string
-⋮----
-/**
-     * Coinbase expected array parameters to be sent individually in GET requests, e.g:
-     * ?order_side=SELL&order_status=OPEN&product_ids=BTC-USDC&product_ids=ETH-USDC
-     *
-     * This handles that repetition instead of sending arrays as-is
-     */
-⋮----
-// Only prefix if there's a value...
-⋮----
-export function logInvalidOrderId(
-  orderIdProperty: CustomOrderIdProperty,
-  expectedOrderIdPrefix: string,
-  params: unknown,
-)
-⋮----
-export function getRestBaseUrl(
-  restClientOptions: RestClientOptions,
-  restClientType: RestClientType,
-): string
-⋮----
-/**
- * Extract and separate request parameters in query string from the rest of the endpoint, to prevent sign issues.
- *
- * @param url endpoint containing params in query string; "/v2/accounts/123123213?someParam=xyz"
- * @returns
- */
-export function getParamsFromURL(url: string): {
-  endpoint: string;
-  params: any;
-}
-
-================
 File: src/index.ts
 ================
 
@@ -23358,11 +23017,349 @@ API key authentication is for server-side access to an account you control. Use 
 - [Runtime Workflows](https://siebly.io/reference/runtime-workflows)
 
 ================
+File: src/lib/requestUtils.ts
+================
+import { CustomOrderIdProperty } from '../types/shared.types.js';
+⋮----
+/**
+ * Used to switch how authentication/requests work under the hood
+ */
+⋮----
+/** Coinbase Advanced Trade API */
+⋮----
+/**
+   * Coinbase Advanced Trade global derivatives on Advanced Trade:
+   * https://docs.cdp.coinbase.com/coinbase-app/advanced-trade-apis/guides/derivatives/overview
+   *
+   * Technical migration guide regarding Coinbase's new Deribit-powered gateway running on the Starbase platform:
+   * https://docs.cdp.coinbase.com/coinbase-app/advanced-trade-apis/guides/derivatives/technical
+   */
+⋮----
+/** Coinbase App API */
+⋮----
+/** Coinbase Exchange API */
+⋮----
+/** Coinbase Prime API */
+⋮----
+/** Coinbase International API */
+⋮----
+/** Coinbase Commerce API */
+⋮----
+export type RestClientType =
+  (typeof REST_CLIENT_TYPE_ENUM)[keyof typeof REST_CLIENT_TYPE_ENUM];
+⋮----
+// Global Derivatives JSON-RPC gateway. Methods are POST /api/v2.
+// https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/introduction
+⋮----
+// Static Advanced Trade sandbox (mocked accounts/orders). No matching engine / WebSocket sandbox.
+// https://docs.cdp.coinbase.com/coinbase-app/advanced-trade-apis/sandbox
+⋮----
+export interface CustomFetchRequestInit {
+  method: string;
+  headers: Record<string, string>;
+  body?: string;
+  signal?: AbortSignal;
+}
+⋮----
+export interface CustomFetchResponse {
+  status: number;
+  statusText: string;
+  headers: { forEach(callback: (value: string, key: string) => void): void };
+  text(): Promise<string>;
+}
+⋮----
+headers:
+text(): Promise<string>;
+⋮----
+export type CustomFetch = (
+  url: string,
+  init: CustomFetchRequestInit,
+) => Promise<CustomFetchResponse>;
+⋮----
+// --- BEGIN shared customFetchFn transport ---
+/**
+ * Shared custom fetch transport skeleton. Keep this block identical across Siebly SDKs so a fix can be copied everywhere.
+ *
+ * Requires `CustomFetchRequestInit` and `CustomFetchResponse` in scope.
+ * URL building, content-type defaults and non-2xx handling stay in each SDK.
+ */
+⋮----
+/**
+ * Reject binary, multipart and stream values, including nested values.
+ * Call it on the original params before signing, and again on the final body.
+ */
+export function assertCustomFetchFnParamsSupported(
+  value: unknown,
+  seen = new WeakSet<object>(),
+): void
+⋮----
+export interface CustomFetchFnRequest {
+  /** Final request URL, including any query string. */
+  url: string;
+  method?: string;
+  headers?: object | null;
+  data?: unknown;
+  timeout?: number;
+}
+⋮----
+/** Final request URL, including any query string. */
+⋮----
+export interface CustomFetchFnResult {
+  data: any;
+  status: number;
+  statusText: string;
+  headers: Record<string, string>;
+}
+⋮----
+/**
+ * Send one request through a fetch-compatible function and return an axios-like response.
+ * Errors thrown by fetchFn are not caught. Non-2xx responses are returned, not thrown.
+ */
+export async function sendCustomFetchFn(
+  fetchFn: (
+    url: string,
+    init: CustomFetchRequestInit,
+  ) => Promise<CustomFetchResponse>,
+  request: CustomFetchFnRequest,
+): Promise<CustomFetchFnResult>
+⋮----
+// Keep non-JSON bodies as text, as axios does.
+⋮----
+// --- END shared customFetchFn transport ---
+⋮----
+export interface RestClientOptions {
+  /**
+   * Your API key name.
+   *
+   * - For the Advanced Trade or App APIs, this is your API Key Name.
+   */
+  apiKey?: string;
+
+  /**
+   * Your API key secret.
+   *
+   * - For the Advanced Trade or App APIs, this is your API private key (including the -----BEGIN EC PRIVATE KEY-----\n etc).
+   */
+  apiSecret?: string;
+
+  /**
+   * Your API passphrase (NOT your account password). Only used for the API groups that use an API passphrase:
+   * - Coinbase Exchange API
+   * - Coinbase International API
+   * - Coinbase Prime API
+   */
+  apiPassphrase?: string;
+
+  /**
+   * For the Advanced Trade or App APIs, instead of passing the key name and
+   * private key, you can also parse the exported "cdp_api_key.json" into an object and pass it here.
+   *
+   * It will automatically get parsed into the apiKey & apiSecret configuration parameters.
+   */
+  cdpApiKey?: {
+    name: string;
+    privateKey: string;
+  };
+
+  /**
+   * https://docs.cdp.coinbase.com/coinbase-app/docs/localization
+   *
+   * The Coinbase App API supports localization for error messages and other strings.
+   * Localization is defined in each request with Accept-Language header.
+   *
+   * Accepted values are currently as below. Note: this may not work for all coinbase product groups.
+   */
+  localisation?:
+    | 'de'
+    | 'en'
+    | 'es'
+    | 'es-mx'
+    | 'fr'
+    | 'id'
+    | 'it'
+    | 'nl'
+    | 'pt'
+    | 'pt-br';
+
+  /**
+   * Connect to the sandbox for supported products
+   *
+   * - Coinbase Advanced Trade: static REST sandbox (mocked accounts/orders, no matching engine):
+   *   https://docs.cdp.coinbase.com/coinbase-app/advanced-trade-apis/sandbox
+   * - Coinbase Exchange: https://docs.cdp.coinbase.com/exchange/docs/sandbox
+   * - Coinbase International: https://docs.cdp.coinbase.com/intx/docs/sandbox
+   *
+   * - Coinbase App: No sandbox available.
+   * - Coinbase Prime: No sandbox available.
+   * - Coinbase Commerce: No sandbox available.
+   */
+  useSandbox?: boolean;
+
+  /**
+   * Enable keep alive for REST API requests (via axios).
+   * See: https://github.com/tiagosiebler/bybit-api/issues/368
+   */
+  keepAlive?: boolean;
+
+  /**
+   * When using HTTP KeepAlive, how often to send TCP KeepAlive packets over sockets being kept alive. Default = 1000.
+   * Only relevant if keepAlive is set to true.
+   * Default: 1000 (defaults comes from https agent)
+   */
+  keepAliveMsecs?: number;
+
+  /**
+   * For JWT auth (adv trade & app API), seconds until jwt expires. Defaults to 120 seconds.
+   */
+  jwtExpiresSeconds?: number;
+
+  /** Default: false. If true, we'll throw errors if any params are undefined */
+  strictParamValidation?: boolean;
+
+  /**
+   * Optionally override API protocol + domain
+   * e.g baseUrl: 'https://api.differentUrl.com'
+   **/
+  baseUrl?: string;
+
+  /** Default: true. whether to try and post-process request exceptions (and throw them). */
+  parseExceptions?: boolean;
+
+  /**
+   * Set customFetchFn to use native fetch or a fetch-compatible wrapper instead of axios
+   * (e.g. a Workers fetcher adding an AbortSignal or cache: 'no-store'). Default: axios.
+   * Axios-only settings (networkOptions, adapters, agents, interceptors) are ignored,
+   * except timeout, which uses AbortSignal.timeout() when available.
+   */
+  customFetchFn?: (
+    url: string,
+    init: CustomFetchRequestInit,
+  ) => Promise<CustomFetchResponse>;
+}
+⋮----
+/**
+   * Your API key name.
+   *
+   * - For the Advanced Trade or App APIs, this is your API Key Name.
+   */
+⋮----
+/**
+   * Your API key secret.
+   *
+   * - For the Advanced Trade or App APIs, this is your API private key (including the -----BEGIN EC PRIVATE KEY-----\n etc).
+   */
+⋮----
+/**
+   * Your API passphrase (NOT your account password). Only used for the API groups that use an API passphrase:
+   * - Coinbase Exchange API
+   * - Coinbase International API
+   * - Coinbase Prime API
+   */
+⋮----
+/**
+   * For the Advanced Trade or App APIs, instead of passing the key name and
+   * private key, you can also parse the exported "cdp_api_key.json" into an object and pass it here.
+   *
+   * It will automatically get parsed into the apiKey & apiSecret configuration parameters.
+   */
+⋮----
+/**
+   * https://docs.cdp.coinbase.com/coinbase-app/docs/localization
+   *
+   * The Coinbase App API supports localization for error messages and other strings.
+   * Localization is defined in each request with Accept-Language header.
+   *
+   * Accepted values are currently as below. Note: this may not work for all coinbase product groups.
+   */
+⋮----
+/**
+   * Connect to the sandbox for supported products
+   *
+   * - Coinbase Advanced Trade: static REST sandbox (mocked accounts/orders, no matching engine):
+   *   https://docs.cdp.coinbase.com/coinbase-app/advanced-trade-apis/sandbox
+   * - Coinbase Exchange: https://docs.cdp.coinbase.com/exchange/docs/sandbox
+   * - Coinbase International: https://docs.cdp.coinbase.com/intx/docs/sandbox
+   *
+   * - Coinbase App: No sandbox available.
+   * - Coinbase Prime: No sandbox available.
+   * - Coinbase Commerce: No sandbox available.
+   */
+⋮----
+/**
+   * Enable keep alive for REST API requests (via axios).
+   * See: https://github.com/tiagosiebler/bybit-api/issues/368
+   */
+⋮----
+/**
+   * When using HTTP KeepAlive, how often to send TCP KeepAlive packets over sockets being kept alive. Default = 1000.
+   * Only relevant if keepAlive is set to true.
+   * Default: 1000 (defaults comes from https agent)
+   */
+⋮----
+/**
+   * For JWT auth (adv trade & app API), seconds until jwt expires. Defaults to 120 seconds.
+   */
+⋮----
+/** Default: false. If true, we'll throw errors if any params are undefined */
+⋮----
+/**
+   * Optionally override API protocol + domain
+   * e.g baseUrl: 'https://api.differentUrl.com'
+   **/
+⋮----
+/** Default: true. whether to try and post-process request exceptions (and throw them). */
+⋮----
+/**
+   * Set customFetchFn to use native fetch or a fetch-compatible wrapper instead of axios
+   * (e.g. a Workers fetcher adding an AbortSignal or cache: 'no-store'). Default: axios.
+   * Axios-only settings (networkOptions, adapters, agents, interceptors) are ignored,
+   * except timeout, which uses AbortSignal.timeout() when available.
+   */
+⋮----
+export function serializeParams<T extends Record<string, any> | undefined = {}>(
+  params: T,
+  strict_validation: boolean | undefined,
+  encodeValues: boolean,
+  prefixWith: string,
+  explodeArrayParameters: boolean,
+): string
+⋮----
+/**
+     * Coinbase expected array parameters to be sent individually in GET requests, e.g:
+     * ?order_side=SELL&order_status=OPEN&product_ids=BTC-USDC&product_ids=ETH-USDC
+     *
+     * This handles that repetition instead of sending arrays as-is
+     */
+⋮----
+// Only prefix if there's a value...
+⋮----
+export function logInvalidOrderId(
+  orderIdProperty: CustomOrderIdProperty,
+  expectedOrderIdPrefix: string,
+  params: unknown,
+)
+⋮----
+export function getRestBaseUrl(
+  restClientOptions: RestClientOptions,
+  restClientType: RestClientType,
+): string
+⋮----
+/**
+ * Extract and separate request parameters in query string from the rest of the endpoint, to prevent sign issues.
+ *
+ * @param url endpoint containing params in query string; "/v2/accounts/123123213?someParam=xyz"
+ * @returns
+ */
+export function getParamsFromURL(url: string): {
+  endpoint: string;
+  params: any;
+}
+
+================
 File: src/lib/BaseRestClient.ts
 ================
 import axios, {
   AxiosError,
-  AxiosHeaders,
   AxiosRequestConfig,
   AxiosResponse,
   Method,
@@ -23393,6 +23390,7 @@ import { neverGuard } from './misc-util.js';
 import {
   APIIDPrefix,
   assertCustomFetchFnParamsSupported,
+  CustomFetchFnResult,
   getRestBaseUrl,
   logInvalidOrderId,
   REST_CLIENT_TYPE_ENUM,
@@ -23517,9 +23515,7 @@ private async _call(
 ⋮----
 // Build a request and handle signature process
 ⋮----
-// Dispatch request
-⋮----
-// Fetch/network errors must reach the caller unchanged.
+// Await fetch outside the parsing catch so caller-supplied errors retain identity.
 ⋮----
 /** Validate the response and extract the payload for this product group. */
 private parseResponse(response: Pick<AxiosResponse, 'status' | 'data'>): any
@@ -23563,7 +23559,7 @@ parseException(
 // Handle token rejection and credential redaction before applying the
 // shared error format, including when parseExceptions is disabled.
 ⋮----
-// Something happened in setting up the request that triggered an error
+// Something happened in setting up the request that triggered an Error
 ⋮----
 // Exchange results and other non-axios values must pass through unchanged.
 ⋮----
