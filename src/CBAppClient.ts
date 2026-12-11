@@ -21,6 +21,7 @@ import {
   CBAppDepositWithdrawal,
   CBAppFiatCurrency,
   CBAppPagination,
+  CBAppPriceResponse,
   CBAppTransaction,
   CBAppTransfer,
 } from './types/response/coinbase-app-client.js';
@@ -487,12 +488,7 @@ export class CBAppClient extends BaseRestClient {
    * Get the total price to buy one bitcoin or ether.
    * This endpoint doesn't require authentication.
    */
-  getBuyPrice(params: { currencyPair: string }): Promise<{
-    data: {
-      amount: string;
-      currency: string;
-    };
-  }> {
+  getBuyPrice(params: { currencyPair: string }): Promise<CBAppPriceResponse> {
     return this.get(`/v2/prices/${params.currencyPair}/buy`);
   }
 
@@ -502,12 +498,7 @@ export class CBAppClient extends BaseRestClient {
    * Get the total price to sell one bitcoin or ether.
    * This endpoint doesn't require authentication.
    */
-  getSellPrice(params: { currencyPair: string }): Promise<{
-    data: {
-      amount: string;
-      currency: string;
-    };
-  }> {
+  getSellPrice(params: { currencyPair: string }): Promise<CBAppPriceResponse> {
     return this.get(`/v2/prices/${params.currencyPair}/sell`);
   }
 
@@ -517,12 +508,10 @@ export class CBAppClient extends BaseRestClient {
    * Get the current market price for bitcoin. This is usually somewhere in between the buy and sell price.
    * This endpoint doesn't require authentication.
    */
-  getSpotPrice(params: { currencyPair: string; date?: string }): Promise<{
-    data: {
-      amount: string;
-      currency: string;
-    };
-  }> {
+  getSpotPrice(params: {
+    currencyPair: string;
+    date?: string;
+  }): Promise<CBAppPriceResponse> {
     const { currencyPair, ...query } = params;
     return this.get(`/v2/prices/${currencyPair}/spot`, query);
   }
