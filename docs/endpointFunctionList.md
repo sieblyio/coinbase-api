@@ -258,83 +258,84 @@ This table includes all endpoints from the official Exchange API docs and corres
 
 | Function | AUTH | HTTP Method | Endpoint |
 | -------- | :------: | :------: | -------- |
-| [getAccounts()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L72) | :closed_lock_with_key:  | GET | `/accounts` |
-| [getAccount()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L81) | :closed_lock_with_key:  | GET | `/accounts/{account_id}` |
-| [getAccountHolds()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L92) | :closed_lock_with_key:  | GET | `/accounts/{account_id}/holds` |
-| [getAccountLedger()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L111) | :closed_lock_with_key:  | GET | `/accounts/{account_id}/ledger` |
-| [getAccountTransfers()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L121) | :closed_lock_with_key:  | GET | `/accounts/{account_id}/transfers` |
-| [getAddressBook()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L137) | :closed_lock_with_key:  | GET | `/address-book` |
-| [addAddresses()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L146) | :closed_lock_with_key:  | POST | `/address-book` |
-| [deleteAddress()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L155) | :closed_lock_with_key:  | DELETE | `/address-book/{id}` |
-| [getCounterpartyAddressBook()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L164) | :closed_lock_with_key:  | GET | `/address-book/counterparty` |
-| [updateAddressBookEntry()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L173) | :closed_lock_with_key:  | PUT | `/address-book/{id}` |
-| [getCoinbaseWallets()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L191) | :closed_lock_with_key:  | GET | `/coinbase-accounts` |
-| [createNewCryptoAddress()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L200) | :closed_lock_with_key:  | POST | `/coinbase-accounts/{account_id}/addresses` |
-| [convertCurrency()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L218) | :closed_lock_with_key:  | POST | `/conversions` |
-| [getConversionFeeRates()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L227) | :closed_lock_with_key:  | GET | `/conversions/fees` |
-| [getConversion()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L236) | :closed_lock_with_key:  | GET | `/conversions/{conversion_id}` |
-| [getAllConversions()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L249) | :closed_lock_with_key:  | GET | `/conversions` |
-| [getCurrencies()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L269) |  | GET | `/currencies` |
-| [getCurrency()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L278) |  | GET | `/currencies/{currency_id}` |
-| [depositFromCoinbaseAccount()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L293) | :closed_lock_with_key:  | POST | `/deposits/coinbase-account` |
-| [depositFromPaymentMethod()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L307) | :closed_lock_with_key:  | POST | `/deposits/payment-method` |
-| [getPaymentMethods()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L318) | :closed_lock_with_key:  | GET | `/payment-methods` |
-| [getTransfers()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L327) | :closed_lock_with_key:  | GET | `/transfers` |
-| [getTransfer()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L336) | :closed_lock_with_key:  | GET | `/transfers/{transfer_id}` |
-| [submitTravelInformation()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L345) | :closed_lock_with_key:  | POST | `/transfers/{transfer_id}/travel-rules` |
-| [withdrawToCoinbaseAccount()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L359) | :closed_lock_with_key:  | POST | `/withdrawals/coinbase-account` |
-| [withdrawToCryptoAddress()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L368) | :closed_lock_with_key:  | POST | `/withdrawals/crypto` |
-| [getCryptoWithdrawalFeeEstimate()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L377) | :closed_lock_with_key:  | GET | `/withdrawals/fee-estimate` |
-| [withdrawToPaymentMethod()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L389) | :closed_lock_with_key:  | POST | `/withdrawals/payment-method` |
-| [getFees()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L405) | :closed_lock_with_key:  | GET | `/fees` |
-| [getFills()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L420) | :closed_lock_with_key:  | GET | `/fills` |
-| [getOrders()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L430) | :closed_lock_with_key:  | GET | `/orders` |
-| [cancelAllOrders()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L439) | :closed_lock_with_key:  | DELETE | `/orders` |
-| [submitOrder()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L452) | :closed_lock_with_key:  | POST | `/orders` |
-| [getOrder()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L462) | :closed_lock_with_key:  | GET | `/orders/{order_id}` |
-| [cancelOrder()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L472) | :closed_lock_with_key:  | DELETE | `/orders/{order_id}` |
-| [getLoans()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L490) | :closed_lock_with_key:  | GET | `/loans` |
-| [getLoanAssets()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L499) | :closed_lock_with_key:  | GET | `/loans/assets` |
-| [getInterestSummaries()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L508) | :closed_lock_with_key:  | GET | `/loans/interest` |
-| [getInterestRateHistory()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L517) | :closed_lock_with_key:  | GET | `/loans/interest/history/{loan_id}` |
-| [getInterestCharges()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L526) | :closed_lock_with_key:  | GET | `/loans/interest/{loan_id}` |
-| [getLendingOverview()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L538) | :closed_lock_with_key:  | GET | `/loans/lending-overview` |
-| [getNewLoanPreview()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L549) | :closed_lock_with_key:  | GET | `/loans/loan-preview` |
-| [submitNewLoan()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L562) | :closed_lock_with_key:  | POST | `/loans/open` |
-| [getNewLoanOptions()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L571) | :closed_lock_with_key:  | GET | `/loans/options` |
-| [repayLoanInterest()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L580) | :closed_lock_with_key:  | POST | `/loans/repay-interest` |
-| [repayLoanPrincipal()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L589) | :closed_lock_with_key:  | POST | `/loans/repay-principal` |
-| [getPrincipalRepaymentPreview()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L599) | :closed_lock_with_key:  | GET | `/loans/repayment-preview` |
-| [getSignedPrices()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L616) | :closed_lock_with_key:  | GET | `/oracle` |
-| [getAllTradingPairs()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L631) |  | GET | `/products` |
-| [getAllProductVolume()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L640) |  | GET | `/products/volume-summary` |
-| [getProduct()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L649) |  | GET | `/products/{product_id}` |
-| [getProductBook()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L660) |  | GET | `/products/{product_id}/book` |
-| [getProductCandles()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L671) |  | GET | `/products/{product_id}/candles` |
-| [getProductStats()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L681) |  | GET | `/products/{product_id}/stats` |
-| [getProductTicker()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L690) |  | GET | `/products/{product_id}/ticker` |
-| [getProductTrades()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L699) |  | GET | `/products/{product_id}/trades` |
-| [getProfiles()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L715) | :closed_lock_with_key:  | GET | `/profiles` |
-| [createProfile()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L724) | :closed_lock_with_key:  | POST | `/profiles` |
-| [transferFundsBetweenProfiles()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L733) | :closed_lock_with_key:  | POST | `/profiles/transfer` |
-| [getProfileById()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L744) | :closed_lock_with_key:  | GET | `/profiles/{profile_id}` |
-| [renameProfile()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L757) | :closed_lock_with_key:  | PUT | `/profiles/{profile_id}` |
-| [deleteProfile()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L768) | :closed_lock_with_key:  | PUT | `/profiles/{profile_id}/deactivate` |
-| [getAllReports()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L786) | :closed_lock_with_key:  | GET | `/reports` |
-| [createReport()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L796) | :closed_lock_with_key:  | POST | `/reports` |
-| [getReport()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L805) | :closed_lock_with_key:  | GET | `/reports/{report_id}` |
-| [getTravelRuleInformation()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L820) | :closed_lock_with_key:  | GET | `/travel-rules` |
-| [createTravelRuleEntry()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L831) | :closed_lock_with_key:  | POST | `/travel-rules` |
-| [deleteTravelRuleEntry()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L844) | :closed_lock_with_key:  | DELETE | `/travel-rules/{id}` |
-| [getUserExchangeLimits()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L859) | :closed_lock_with_key:  | GET | `/users/{user_id}/exchange-limits` |
-| [updateSettlementPreference()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L868) | :closed_lock_with_key:  | POST | `/users/{user_id}/settlement-preferences` |
-| [getUserTradingVolume()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L883) | :closed_lock_with_key:  | GET | `/users/{user_id}/trading-volumes` |
-| [getAllWrappedAssets()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L898) |  | GET | `/wrapped-assets` |
-| [getAllStakeWraps()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L907) | :closed_lock_with_key:  | GET | `/wrapped-assets/stake-wrap` |
-| [createStakeWrap()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L916) | :closed_lock_with_key:  | POST | `/wrapped-assets/stake-wrap` |
-| [getStakeWrap()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L929) | :closed_lock_with_key:  | GET | `/wrapped-assets/stake-wrap/{stake_wrap_id}` |
-| [getWrappedAssetDetails()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L940) | :closed_lock_with_key:  | GET | `/wrapped-assets/{wrapped_asset_id}` |
-| [getWrappedAssetConversionRate()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L949) | :closed_lock_with_key:  | GET | `/wrapped-assets/{wrapped_asset_id}/conversion-rate` |
+| [getAccounts()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L75) | :closed_lock_with_key:  | GET | `/accounts` |
+| [getAccount()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L84) | :closed_lock_with_key:  | GET | `/accounts/{account_id}` |
+| [getAccountHolds()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L95) | :closed_lock_with_key:  | GET | `/accounts/{account_id}/holds` |
+| [getAccountLedger()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L114) | :closed_lock_with_key:  | GET | `/accounts/{account_id}/ledger` |
+| [getAccountTransfers()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L124) | :closed_lock_with_key:  | GET | `/accounts/{account_id}/transfers` |
+| [getAddressBook()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L140) | :closed_lock_with_key:  | GET | `/address-book` |
+| [addAddresses()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L149) | :closed_lock_with_key:  | POST | `/address-book` |
+| [deleteAddress()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L158) | :closed_lock_with_key:  | DELETE | `/address-book/{id}` |
+| [getCounterpartyAddressBook()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L167) | :closed_lock_with_key:  | GET | `/address-book/counterparty` |
+| [updateAddressBookEntry()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L176) | :closed_lock_with_key:  | PUT | `/address-book/{id}` |
+| [getCoinbaseWallets()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L194) | :closed_lock_with_key:  | GET | `/coinbase-accounts` |
+| [createNewCryptoAddress()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L203) | :closed_lock_with_key:  | POST | `/coinbase-accounts/{account_id}/addresses` |
+| [convertCurrency()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L221) | :closed_lock_with_key:  | POST | `/conversions` |
+| [getConversionFeeRates()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L230) | :closed_lock_with_key:  | GET | `/conversions/fees` |
+| [getConversion()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L239) | :closed_lock_with_key:  | GET | `/conversions/{conversion_id}` |
+| [getAllConversions()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L252) | :closed_lock_with_key:  | GET | `/conversions` |
+| [getCurrencies()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L272) |  | GET | `/currencies` |
+| [getCurrency()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L281) |  | GET | `/currencies/{currency_id}` |
+| [depositFromCoinbaseAccount()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L296) | :closed_lock_with_key:  | POST | `/deposits/coinbase-account` |
+| [depositFromPaymentMethod()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L310) | :closed_lock_with_key:  | POST | `/deposits/payment-method` |
+| [getPaymentMethods()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L321) | :closed_lock_with_key:  | GET | `/payment-methods` |
+| [getTransfers()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L330) | :closed_lock_with_key:  | GET | `/transfers` |
+| [getTransfer()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L339) | :closed_lock_with_key:  | GET | `/transfers/{transfer_id}` |
+| [submitTravelInformation()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L348) | :closed_lock_with_key:  | POST | `/transfers/{transfer_id}/travel-rules` |
+| [withdrawToCoinbaseAccount()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L362) | :closed_lock_with_key:  | POST | `/withdrawals/coinbase-account` |
+| [withdrawToCryptoAddress()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L371) | :closed_lock_with_key:  | POST | `/withdrawals/crypto` |
+| [getCryptoWithdrawalFeeEstimate()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L380) | :closed_lock_with_key:  | GET | `/withdrawals/fee-estimate` |
+| [withdrawToPaymentMethod()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L392) | :closed_lock_with_key:  | POST | `/withdrawals/payment-method` |
+| [getFees()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L408) | :closed_lock_with_key:  | GET | `/fees` |
+| [getFills()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L423) | :closed_lock_with_key:  | GET | `/fills` |
+| [getOrders()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L433) | :closed_lock_with_key:  | GET | `/orders` |
+| [cancelAllOrders()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L442) | :closed_lock_with_key:  | DELETE | `/orders` |
+| [submitOrder()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L455) | :closed_lock_with_key:  | POST | `/orders` |
+| [getOrder()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L465) | :closed_lock_with_key:  | GET | `/orders/{order_id}` |
+| [cancelOrder()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L475) | :closed_lock_with_key:  | DELETE | `/orders/{order_id}` |
+| [getLoans()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L493) | :closed_lock_with_key:  | GET | `/loans` |
+| [getLoanAssets()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L502) | :closed_lock_with_key:  | GET | `/loans/assets` |
+| [getInterestSummaries()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L511) | :closed_lock_with_key:  | GET | `/loans/interest` |
+| [getInterestRateHistory()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L520) | :closed_lock_with_key:  | GET | `/loans/interest/history/{loan_id}` |
+| [getInterestCharges()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L529) | :closed_lock_with_key:  | GET | `/loans/interest/{loan_id}` |
+| [getLendingOverview()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L541) | :closed_lock_with_key:  | GET | `/loans/lending-overview` |
+| [getNewLoanPreview()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L552) | :closed_lock_with_key:  | GET | `/loans/loan-preview` |
+| [submitNewLoan()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L565) | :closed_lock_with_key:  | POST | `/loans/open` |
+| [getNewLoanOptions()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L574) | :closed_lock_with_key:  | GET | `/loans/options` |
+| [repayLoanInterest()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L583) | :closed_lock_with_key:  | POST | `/loans/repay-interest` |
+| [repayLoanPrincipal()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L592) | :closed_lock_with_key:  | POST | `/loans/repay-principal` |
+| [getPrincipalRepaymentPreview()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L602) | :closed_lock_with_key:  | GET | `/loans/repayment-preview` |
+| [getSignedPrices()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L619) | :closed_lock_with_key:  | GET | `/oracle` |
+| [getAllTradingPairs()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L634) |  | GET | `/products` |
+| [getGeorestrictions()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L641) | :closed_lock_with_key:  | GET | `/georestrictions` |
+| [getAllProductVolume()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L650) |  | GET | `/products/volume-summary` |
+| [getProduct()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L659) |  | GET | `/products/{product_id}` |
+| [getProductBook()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L670) |  | GET | `/products/{product_id}/book` |
+| [getProductCandles()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L681) |  | GET | `/products/{product_id}/candles` |
+| [getProductStats()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L691) |  | GET | `/products/{product_id}/stats` |
+| [getProductTicker()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L700) |  | GET | `/products/{product_id}/ticker` |
+| [getProductTrades()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L709) |  | GET | `/products/{product_id}/trades` |
+| [getProfiles()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L725) | :closed_lock_with_key:  | GET | `/profiles` |
+| [createProfile()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L734) | :closed_lock_with_key:  | POST | `/profiles` |
+| [transferFundsBetweenProfiles()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L743) | :closed_lock_with_key:  | POST | `/profiles/transfer` |
+| [getProfileById()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L754) | :closed_lock_with_key:  | GET | `/profiles/{profile_id}` |
+| [renameProfile()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L767) | :closed_lock_with_key:  | PUT | `/profiles/{profile_id}` |
+| [deleteProfile()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L778) | :closed_lock_with_key:  | PUT | `/profiles/{profile_id}/deactivate` |
+| [getAllReports()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L796) | :closed_lock_with_key:  | GET | `/reports` |
+| [createReport()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L806) | :closed_lock_with_key:  | POST | `/reports` |
+| [getReport()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L815) | :closed_lock_with_key:  | GET | `/reports/{report_id}` |
+| [getTravelRuleInformation()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L830) | :closed_lock_with_key:  | GET | `/travel-rules` |
+| [createTravelRuleEntry()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L841) | :closed_lock_with_key:  | POST | `/travel-rules` |
+| [deleteTravelRuleEntry()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L854) | :closed_lock_with_key:  | DELETE | `/travel-rules/{id}` |
+| [getUserExchangeLimits()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L869) | :closed_lock_with_key:  | GET | `/users/{user_id}/exchange-limits` |
+| [updateSettlementPreference()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L878) | :closed_lock_with_key:  | POST | `/users/{user_id}/settlement-preferences` |
+| [getUserTradingVolume()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L893) | :closed_lock_with_key:  | GET | `/users/{user_id}/trading-volumes` |
+| [getAllWrappedAssets()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L908) |  | GET | `/wrapped-assets` |
+| [getAllStakeWraps()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L917) | :closed_lock_with_key:  | GET | `/wrapped-assets/stake-wrap` |
+| [createStakeWrap()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L926) | :closed_lock_with_key:  | POST | `/wrapped-assets/stake-wrap` |
+| [getStakeWrap()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L939) | :closed_lock_with_key:  | GET | `/wrapped-assets/stake-wrap/{stake_wrap_id}` |
+| [getWrappedAssetDetails()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L950) | :closed_lock_with_key:  | GET | `/wrapped-assets/{wrapped_asset_id}` |
+| [getWrappedAssetConversionRate()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L959) | :closed_lock_with_key:  | GET | `/wrapped-assets/{wrapped_asset_id}/conversion-rate` |
 
 # CBInternationalClient.ts
 
