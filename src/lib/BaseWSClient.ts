@@ -219,7 +219,7 @@ export abstract class BaseWebsocketClient<
   public subscribeTopicsForWsKey(
     wsTopicRequests: WsTopicRequestOrStringTopic<WSTopic>[],
     wsKey: TWSKey,
-  ) {
+  ): false | Promise<WSConnectedResult | undefined> | undefined {
     const normalisedTopicRequests = getNormalisedTopicRequests(wsTopicRequests);
 
     // Store topics, so future automation (post-auth, post-reconnect) has everything needed to resubscribe automatically
