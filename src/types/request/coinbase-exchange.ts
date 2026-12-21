@@ -138,6 +138,8 @@ export interface CBExchWithdrawToCryptoAddress {
   amount: string;
   currency: string;
   crypto_address: string;
+  /** Client-generated UUID idempotency key. */
+  idem?: string;
   destination_tag?: string;
   no_destination_tag?: boolean;
   nonce?: number;
@@ -159,6 +161,8 @@ export interface CBExchWithdrawToPaymentMethod {
   amount: string;
   payment_method_id: string;
   currency: string;
+  /** Client-generated UUID idempotency key. */
+  idem?: string;
 }
 
 /**
