@@ -25121,8 +25121,7 @@ File: package.json
       "import": "./dist/mjs/index.js",
       "require": "./dist/cjs/index.js",
       "types": "./dist/mjs/index.d.ts"
-    },
-    "./package.json": "./package.json"
+    }
   },
   "type": "module",
   "files": [
