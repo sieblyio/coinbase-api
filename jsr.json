@@ -1,0 +1,25 @@
+{
+  "name": "@siebly/coinbase-api",
+  "version": "1.6.0",
+  "license": "MIT",
+  "exports": "./src/index.ts",
+  "imports": {
+    "axios": "npm:axios@1.21.1",
+    "crypto": "node:crypto",
+    "events": "node:events",
+    "http": "node:http",
+    "https": "node:https",
+    "isomorphic-ws": "npm:isomorphic-ws@5.0.0",
+    "jose": "npm:jose@6.1.3",
+    "nanoid": "npm:nanoid@3.3.18"
+  },
+  "publish": {
+    "include": [
+      "jsr.json",
+      "README.md",
+      "LICENSE.md",
+      "llms.txt",
+      "src/**/*.ts"
+    ]
+  }
+}
