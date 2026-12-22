@@ -197,7 +197,9 @@ export function isAdvancedTradeGlobalWsKey(
  */
 export function getMergedCBExchangeWSRequestOperations<
   TWSTopic extends string = string,
->(operations: WsExchangeRequestOperation<TWSTopic>[]) {
+>(
+  operations: WsExchangeRequestOperation<TWSTopic>[],
+): WsExchangeRequestOperation<TWSTopic> {
   // The CB Exchange WS supports sending multiple topics in one request.
   // Merge all requests into one
   return operations.reduce(
@@ -229,7 +231,9 @@ export function getMergedCBExchangeWSRequestOperations<
  */
 export function getMergedCBINTXRequestOperations<
   TWSTopic extends string = string,
->(operations: WsInternationalRequestOperation<TWSTopic>[]) {
+>(
+  operations: WsInternationalRequestOperation<TWSTopic>[],
+): WsInternationalRequestOperation<TWSTopic> {
   // The CB Exchange WS supports sending multiple topics in one request.
   // Merge all requests into one
   return operations.reduce(

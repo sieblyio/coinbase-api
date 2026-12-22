@@ -250,31 +250,31 @@ export abstract class BaseRestClient {
     return Date.now();
   }
 
-  get(endpoint: string, params?: object) {
+  get(endpoint: string, params?: object): Promise<any> {
     return this._call('GET', endpoint, params, true);
   }
 
-  post(endpoint: string, params?: ParamsInRequest) {
+  post(endpoint: string, params?: ParamsInRequest): Promise<any> {
     return this._call('POST', endpoint, params, true);
   }
 
-  getPrivate(endpoint: string, params?: object) {
+  getPrivate(endpoint: string, params?: object): Promise<any> {
     return this._call('GET', endpoint, params, false);
   }
 
-  postPrivate(endpoint: string, params?: ParamsInRequest) {
+  postPrivate(endpoint: string, params?: ParamsInRequest): Promise<any> {
     return this._call('POST', endpoint, params, false);
   }
 
-  deletePrivate(endpoint: string, params?: ParamsInRequest) {
+  deletePrivate(endpoint: string, params?: ParamsInRequest): Promise<any> {
     return this._call('DELETE', endpoint, params, false);
   }
 
-  putPrivate(endpoint: string, params?: ParamsInRequest) {
+  putPrivate(endpoint: string, params?: ParamsInRequest): Promise<any> {
     return this._call('PUT', endpoint, params, false);
   }
 
-  patchPrivate(endpoint: string, params?: ParamsInRequest) {
+  patchPrivate(endpoint: string, params?: ParamsInRequest): Promise<any> {
     return this._call('PATCH', endpoint, params, false);
   }
 
