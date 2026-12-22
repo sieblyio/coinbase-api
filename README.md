@@ -93,13 +93,13 @@ Our complete Coinbase SDK supports all the major JavaScript runtimes. For maximu
 
 | Runtime                    | Details                                                                                                                                                                                                                                                                                                                                                                                                          |
 | -------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Backend (trading bots)     | Using [Node.js and JavaScript](https://sieblyio.github.io/docs/coinbase/environments/node.html), [Node.js and TypeScript](https://sieblyio.github.io/docs/coinbase/environments/typescript.html), [Bun](https://sieblyio.github.io/docs/coinbase/environments/bun.html), or [Deno](https://sieblyio.github.io/docs/coinbase/environments/deno.html). This is the recommendation for algorithmic trading systems. |
-| Frontend / Web Development | Using [React with Vite](https://sieblyio.github.io/docs/coinbase/environments/react.html) or [Vite with plain JavaScript](https://sieblyio.github.io/docs/coinbase/environments/vite.html). Display REST and WebSocket prices in the browser.                                                                                                                                                                    |
-| Next.js App Router         | Using the [Next.js App Router](https://sieblyio.github.io/docs/coinbase/environments/next.html) to serve the price from a Route Handler running on Node.js.                                                                                                                                                                                                                                                      |
-| Mobile (iOS & Android)     | Using [React Native with Expo for iOS and Android](https://sieblyio.github.io/docs/coinbase/environments/expo.html). The example guides you to display the current BTC-USD price from Coinbase and stream updates over WebSockets.                                                                                                                                                                               |
-| Cloudflare Workers         | [Cloudflare Workers](https://sieblyio.github.io/docs/coinbase/environments/cloudflare-workers.html). Return a public price from a Worker, with a separate example for authenticated orders.                                                                                                                                                                                                                      |
+| Backend (trading bots)     | Using [Node.js and JavaScript](https://docs.siebly.com/coinbase/environments/node.html), [Node.js and TypeScript](https://docs.siebly.com/coinbase/environments/typescript.html), [Bun](https://docs.siebly.com/coinbase/environments/bun.html), or [Deno](https://docs.siebly.com/coinbase/environments/deno.html). This is the recommendation for algorithmic trading systems. |
+| Frontend / Web Development | Using [React with Vite](https://docs.siebly.com/coinbase/environments/react.html) or [Vite with plain JavaScript](https://docs.siebly.com/coinbase/environments/vite.html). Display REST and WebSocket prices in the browser.                                                                                                                                                                    |
+| Next.js App Router         | Using the [Next.js App Router](https://docs.siebly.com/coinbase/environments/next.html) to serve the price from a Route Handler running on Node.js.                                                                                                                                                                                                                                                      |
+| Mobile (iOS & Android)     | Using [React Native with Expo for iOS and Android](https://docs.siebly.com/coinbase/environments/expo.html). The example guides you to display the current BTC-USD price from Coinbase and stream updates over WebSockets.                                                                                                                                                                               |
+| Cloudflare Workers         | [Cloudflare Workers](https://docs.siebly.com/coinbase/environments/cloudflare-workers.html). Return a public price from a Worker, with a separate example for authenticated orders.                                                                                                                                                                                                                      |
 
-Refer to [runtime setup](https://sieblyio.github.io/docs/coinbase/compatibility.html) for installation commands, project configuration, and public price examples.
+Refer to [runtime setup](https://docs.siebly.com/coinbase/compatibility.html) for installation commands, project configuration, and public price examples.
 
 ## Examples
 
@@ -139,12 +139,12 @@ Check out our JavaScript/TypeScript/Node.js SDKs & Projects:
 
 ## Documentation
 
-Start with the [Coinbase SDK documentation](https://sieblyio.github.io/docs/coinbase/) for step-by-step guides and the generated API reference:
+Start with the [Coinbase SDK documentation](https://docs.siebly.com/coinbase/) for step-by-step guides and the generated API reference:
 
-- [Quickstart](https://sieblyio.github.io/docs/coinbase/getting-started.html): read public market data with Node.js.
-- [Choose a Coinbase API](https://sieblyio.github.io/docs/coinbase/products.html): Advanced Trade, Global derivatives, Exchange, International, Prime, App or Commerce.
-- [Frameworks and runtimes](https://sieblyio.github.io/docs/coinbase/compatibility.html): runnable projects for Node.js, TypeScript, Vite, React, Next.js, Bun, Deno and Expo.
-- [API reference](https://sieblyio.github.io/docs/coinbase/api/): exported clients, methods and types.
+- [Quickstart](https://docs.siebly.com/coinbase/getting-started.html): read public market data with Node.js.
+- [Choose a Coinbase API](https://docs.siebly.com/coinbase/products.html): Advanced Trade, Global derivatives, Exchange, International, Prime, App or Commerce.
+- [Frameworks and runtimes](https://docs.siebly.com/coinbase/compatibility.html): runnable projects for Node.js, TypeScript, Vite, React, Next.js, Bun, Deno and Expo.
+- [API reference](https://docs.siebly.com/coinbase/api/): exported clients, methods and types.
 
 Most methods accept JS objects. These can be populated using parameters specified by Coinbase's API documentation, or check the type definition in each class within this repository.
 
@@ -738,7 +738,7 @@ The npm package includes ES module and CommonJS builds. You do not need to build
 
 ### Vite and React
 
-Use the [Vite guide](https://sieblyio.github.io/docs/coinbase/environments/vite.html) or [React guide](https://sieblyio.github.io/docs/coinbase/environments/react.html) for a complete public market-data project that imports `coinbase-api` from npm.
+Use the [Vite guide](https://docs.siebly.com/coinbase/environments/vite.html) or [React guide](https://docs.siebly.com/coinbase/environments/react.html) for a complete public market-data project that imports `coinbase-api` from npm.
 
 Keep the supplied bundler configuration with the example: it provides EventEmitter and excludes the SDK's Node-only JWT signer. These browser examples use public Advanced Trade data. Keep private keys and API credentials in a secure server-side environment and make authenticated calls there.
 
@@ -746,11 +746,11 @@ Browser REST requests also depend on Coinbase's CORS policy. If a request is blo
 
 ### Next.js and server-side requests
 
-The [Next.js guide](https://sieblyio.github.io/docs/coinbase/environments/next.html) runs the SDK in a Node.js Route Handler and returns the result to the frontend. Use this pattern when requests need credentials or cannot be made directly from the browser.
+The [Next.js guide](https://docs.siebly.com/coinbase/environments/next.html) runs the SDK in a Node.js Route Handler and returns the result to the frontend. Use this pattern when requests need credentials or cannot be made directly from the browser.
 
 ### React Native and Expo
 
-Follow the [Expo guide](https://sieblyio.github.io/docs/coinbase/environments/expo.html) for its Metro configuration, public-data auth helper and required polyfills. Browser bundler configuration is not interchangeable with Metro configuration. The example uses public Advanced Trade data; keep authenticated operations on your server.
+Follow the [Expo guide](https://docs.siebly.com/coinbase/environments/expo.html) for its Metro configuration, public-data auth helper and required polyfills. Browser bundler configuration is not interchangeable with Metro configuration. The example uses public Advanced Trade data; keep authenticated operations on your server.
 
 ### Standalone Webpack bundle
 
