@@ -307,7 +307,7 @@ This table includes all endpoints from the official Exchange API docs and corres
 | [getPrincipalRepaymentPreview()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L602) | :closed_lock_with_key:  | GET | `/loans/repayment-preview` |
 | [getSignedPrices()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L619) | :closed_lock_with_key:  | GET | `/oracle` |
 | [getAllTradingPairs()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L634) |  | GET | `/products` |
-| [getGeorestrictions()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L641) | :closed_lock_with_key:  | GET | `/georestrictions` |
+| [getGeoRestrictions()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L641) | :closed_lock_with_key:  | GET | `/georestrictions` |
 | [getAllProductVolume()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L650) |  | GET | `/products/volume-summary` |
 | [getProduct()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L659) |  | GET | `/products/{product_id}` |
 | [getProductBook()](https://github.com/sieblyio/coinbase-api/blob/master/src/CBExchangeClient.ts#L670) |  | GET | `/products/{product_id}/book` |
