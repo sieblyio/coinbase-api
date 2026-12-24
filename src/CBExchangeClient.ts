@@ -38,7 +38,10 @@ import {
   TransferCBExchFundsBetweenProfiles,
   UpdateCBExchAddressBookEntryRequest,
 } from './types/request/coinbase-exchange.js';
-import { CBExchCounterpartyAddress } from './types/response/coinbase-exchange.js';
+import {
+  CBExchCounterpartyAddress,
+  CBExchGeoRestrictionsResponse,
+} from './types/response/coinbase-exchange.js';
 
 /**
  * REST client for Coinbase's Institutional Exchange API:
@@ -630,6 +633,13 @@ export class CBExchangeClient extends BaseRestClient {
    */
   getAllTradingPairs(params?: { type?: string }): Promise<any> {
     return this.get('/products', params);
+  }
+
+  /**
+   * Get geographically restricted currencies for the authenticated user.
+   */
+  getGeoRestrictions(): Promise<CBExchGeoRestrictionsResponse> {
+    return this.getPrivate('/georestrictions');
   }
 
   /**

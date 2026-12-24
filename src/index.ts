@@ -16,6 +16,7 @@ export * from './types/request/advanced-trade-client.js';
 export * from './types/request/advanced-trade-global-client.js';
 export * from './types/response/advanced-trade-global-client.js';
 export type { CBAppPriceResponse } from './types/response/coinbase-app-client.js';
+export type { CBExchGeoRestrictionsResponse } from './types/response/coinbase-exchange.js';
 export * from './types/websockets/advanced-trade-global.js';
 export * from './types/websockets/client.js';
 export * from './types/websockets/events.js';

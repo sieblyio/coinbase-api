@@ -66,6 +66,7 @@ export interface GetAdvTradeProductCandlesRequest {
     | 'THIRTY_MINUTE'
     | 'ONE_HOUR'
     | 'TWO_HOUR'
+    | 'FOUR_HOUR'
     | 'SIX_HOUR'
     | 'ONE_DAY';
   limit?: number;
@@ -265,6 +266,7 @@ export interface GetAdvTradePublicProductCandlesRequest {
     | 'THIRTY_MINUTE'
     | 'ONE_HOUR'
     | 'TWO_HOUR'
+    | 'FOUR_HOUR'
     | 'SIX_HOUR'
     | 'ONE_DAY';
   limit?: number;
