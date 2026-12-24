@@ -13,7 +13,7 @@ const client = new CBExchangeClient({
   apiSecret: 'insert_api_secret_here',
 });
 
-client.getGeorestrictions(params)
+client.getGeoRestrictions(params)
   .then((response) => {
     console.log(response);
   })

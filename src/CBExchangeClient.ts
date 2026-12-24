@@ -40,7 +40,7 @@ import {
 } from './types/request/coinbase-exchange.js';
 import {
   CBExchCounterpartyAddress,
-  CBExchGeorestrictionsResponse,
+  CBExchGeoRestrictionsResponse,
 } from './types/response/coinbase-exchange.js';
 
 /**
@@ -638,7 +638,7 @@ export class CBExchangeClient extends BaseRestClient {
   /**
    * Get geographically restricted currencies for the authenticated user.
    */
-  getGeorestrictions(): Promise<CBExchGeorestrictionsResponse> {
+  getGeoRestrictions(): Promise<CBExchGeoRestrictionsResponse> {
     return this.getPrivate('/georestrictions');
   }
 

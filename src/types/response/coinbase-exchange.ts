@@ -86,7 +86,7 @@ export interface CBExchCurrencySupportedNetwork {
  *
  */
 
-export interface CBExchGeorestrictionsResponse {
+export interface CBExchGeoRestrictionsResponse {
   restricted_currencies: string[];
   refreshed_at: string;
 }
