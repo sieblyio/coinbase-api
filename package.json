@@ -1,7 +1,7 @@
 {
   "name": "coinbase-api",
   "version": "1.6.0",
-  "description": "Coinbase Advanced Trade SDK for Node.js and JavaScript. Complete Node.js & JavaScript SDK for Coinbase's Advanced Trade, App, Exchange, International, Prime & Commerce REST APIs and WebSockets, with TypeScript & strong end to end tests.",
+  "description": "Coinbase Advanced Trade TypeScript, JavaScript & Node.js SDK for Coinbase's Advanced Trade, App, Exchange, International, Prime & Commerce REST APIs and WebSockets, with full types and end-to-end tests.",
   "scripts": {
     "clean": "rm -rf dist",
     "build": "npm run clean && tsc -p tsconfig.esm.json && tsc -p tsconfig.cjs.json && bash ./postBuild.sh",
