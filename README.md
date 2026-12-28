@@ -1,4 +1,4 @@
-# Node.js & JavaScript SDK for Coinbase's Advanced Trade, App, Exchange, International, Prime & Commerce REST APIs and WebSockets
+# Coinbase TypeScript, JavaScript & Node.js SDK for Advanced Trade, App, Exchange, International, Prime & Commerce REST APIs and WebSockets
 
 <p align="center">
   <a href="https://www.npmjs.com/package/coinbase-api">
@@ -19,7 +19,7 @@
 
 [1]: https://www.npmjs.com/package/coinbase-api
 
-Coinbase Advanced Trade SDK for Node.js and JavaScript. Updated & performant JavaScript & Node.js SDK for Coinbase's Advanced Trade, App, Exchange, International, Prime & Commerce REST APIs and WebSockets.
+Coinbase Advanced Trade SDK for TypeScript, JavaScript and Node.js. Updated & performant TypeScript, JavaScript & Node.js SDK for Coinbase's Advanced Trade, App, Exchange, International, Prime & Commerce REST APIs and WebSockets.
 
 Take a look at our dedicated [Coinbase API quickstart guides for major frameworks and JavaScript runtimes](#frameworks--quickstart-guides).
 
